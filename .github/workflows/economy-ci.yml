@@ -62,3 +62,9 @@ jobs:
           node lab/e07-summary.cjs /tmp/flow-e07.json > /tmp/e07-summary.json
           cmp /tmp/e07-summary.json results/E07-food-service-summary.json
           echo "E07 reproducible; food service conservation passed; stalled investment policy and progression rejected"
+      - name: Reproduce E08 adaptive marginal investment policy
+        run: |
+          node lab/flow.cjs 100 17,21,34 E08 > /tmp/flow-e08.json
+          node lab/e07-summary.cjs /tmp/flow-e08.json > /tmp/e08-summary.json
+          cmp /tmp/e08-summary.json results/E08-investment-summary.json
+          echo "E08 reproducible; idle bakery exploit corrected in policy; economic progression and trade pathway rejected"

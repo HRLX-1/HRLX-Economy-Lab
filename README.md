@@ -26,3 +26,6 @@ Run `node lab/flow.cjs 100 17,21,34 E06a` for the late-settlement comparison, or
 
 ### E07 — staffed food service (rejected)
 Run `node lab/flow.cjs 100 17,21,34 E07` and inspect `docs/E07-FOOD-SERVICE-AR.md`. The bakery consumes real materials and labor and sells actual food. The scenario discovered a policy error: a cashless realm built 708 idle bakeries. No new global resource or artificial building cap was introduced.
+
+### E08 — investment policy addresses operational bottlenecks (rejected economy)
+Run `node lab/flow.cjs 100 17,21,34 E08`. The tested ruler avoids expanding idle facilities and re-evaluates viable paths. The formerly stalled realm progressed; all 30 advanced too quickly, and commercial eligibility's redundant capacity thresholds require redesign. See `docs/E08-INVESTMENT-AR.md`.
