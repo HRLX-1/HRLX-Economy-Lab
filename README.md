@@ -68,3 +68,6 @@ Run `node lab/flow.cjs 100 17,21,34 E20`. 714,990 units relayed with real carrie
 
 ### E21 — permit necessary farm capacity recovery (candidate)
 Run `node lab/flow.cjs 100 17,21,34 E21`. The scenario policy distinguishes an urgent farm upgrade from a discretionary asset upgrade, keeping actual materials and work. E20's food deficit fell 99.6%; remaining scarcity remains a test result. See `docs/E21-CRITICAL-FARM-AR.md`.
+
+### E22 — material throughput rather than arbitrary depot counts (candidate)
+Run `node lab/flow.cjs 100 17,21,34 E22`. Industrial qualification no longer requires unused depot slots. Fewer depots and more delivered material, but industry dominates because raw gathering alone is not industrial value added. See `docs/E22-INDUSTRY-AR.md`.

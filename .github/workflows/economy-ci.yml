@@ -177,3 +177,9 @@ jobs:
           node lab/e20-summary.cjs /tmp/flow-e21.json > /tmp/e21-summary.json
           cmp /tmp/e21-summary.json results/E21-critical-farm-summary.json
           echo "E21 reproducible; critical recovery policy reduces food shortage without grants"
+      - name: Reproduce E22 industrial operational readiness
+        run: |
+          node lab/flow.cjs 100 17,21,34 E22 > /tmp/flow-e22.json
+          node lab/e20-summary.cjs /tmp/flow-e22.json > /tmp/e22-summary.json
+          cmp /tmp/e22-summary.json results/E22-industry-summary.json
+          echo "E22 reproducible; idle depot requirements removed; industrial dominance rejected"
