@@ -139,3 +139,21 @@ jobs:
           node lab/e18-summary.cjs /tmp/flow-e18.json > /tmp/e18-summary.json
           cmp /tmp/e18-summary.json results/E18-access-summary.json
           echo "E18 reproduced both matched scenarios; closure and recovery validated; one natural early shortage"
+  persistence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Actual save at 24h, resume 76h in separate process, compare uninterrupted 100h
+        run: |
+          node lab/e19-save-check.cjs save /tmp/e19-state.json.gz > /tmp/e19-meta.json
+          node lab/e19-save-check.cjs resume /tmp/e19-state.json.gz > /tmp/e19-resumed.json
+          node lab/e19-save-check.cjs control > /tmp/e19-control.json
+          cmp /tmp/e19-resumed.json /tmp/e19-control.json
+          cmp /tmp/e19-control.json results/E19-control-check.json
+          node -e "const a=require('/tmp/e19-meta.json'), b=require('./results/E19-save-metadata.json'); for(const k of ['saveTime','sha256','rawBytes','executedTicks','construction','contracts','training','mineTransit','crops'])if(a[k]!==b[k])throw Error('save metadata differs: '+k);"
+          cat /tmp/e19-meta.json /tmp/e19-control.json
+          echo "E19 actual reload: 24h save + 76h resume identical to uninterrupted 100h; full state and checkpoint digest exact"

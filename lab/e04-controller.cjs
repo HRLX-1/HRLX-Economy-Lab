@@ -42,6 +42,8 @@ function createE04(realms,{readinessRules=rules}={}){
  }
  function qualify(r,t){if(r.stage>=5||!r.buildings.camp||history.get(r.id).length<2)return null;return readiness(r.stage+1,metrics(r,t),readinessRules);}
  function completed(r,type){if(definitions[type]){infra.add(type,r.id);invalidate(r);}}
- return {infra,assets,slots,sample,metrics,qualify,completed,upgradeWork};
+ function saveState(){return {assets:[...infra.assets],nextId:infra.nextId,history:[...history]};}
+ function restoreState(s){infra.assets=new Map(s.assets);infra.nextId=s.nextId;history.clear();for(const [k,v] of s.history)history.set(k,v);capacityCache.clear();}
+ return {infra,assets,slots,sample,metrics,qualify,completed,upgradeWork,saveState,restoreState};
 }
 module.exports={createE04,config,rules};

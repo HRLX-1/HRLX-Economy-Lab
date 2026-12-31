@@ -1,0 +1,2 @@
+const {test}=require('node:test'),a=require('node:assert/strict'),{pack,unpack}=require('../lab/snapshot.cjs');
+test('versioned save round trip has an immutable copy and verifies integrity',()=>{const source={time:30,ledger:{food:10},queue:[{left:12}]};const s=pack(source);source.ledger.food=0;a.equal(unpack(JSON.parse(JSON.stringify(s))).ledger.food,10);const bad=JSON.parse(JSON.stringify(s));bad.state.queue[0].left=0;a.throws(()=>unpack(bad),/integrity/);a.throws(()=>unpack({...s,schema:99}),/schema/);});
