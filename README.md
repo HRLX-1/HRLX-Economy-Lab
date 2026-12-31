@@ -50,3 +50,6 @@ Run `node lab/flow.cjs 100 17,21,34 E14`. A forecast-only subtrial E14a failed t
 
 ### E15 — coherent established starting crops (candidate)
 Run `node lab/flow.cjs 100 17,21,34 E15`. Existing farms start with staggered planted crops, explicit seed debits, no harvested-food grant. The two remaining food shortages disappeared while all-caravan worlds were exactly unchanged. See `docs/E15-ESTABLISHED-AR.md`.
+
+### E16 — embodied-material and use-based maintenance (candidate)
+Run `node lab/flow.cjs 100 17,21,34 E16`. Actual materials and repair worker time support recurring demand. 567 completed trade contracts after hour 24 versus 67 in E15; no resource cap or wealth penalty. See `docs/E16-MAINTENANCE-AR.md`.

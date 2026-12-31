@@ -1,0 +1,9 @@
+{
+ "version":"E16-embodied-use-maintenance",
+ "weatherFractionPerHour":0.002,
+ "activeFractionPerHour":0.005,
+ "repairWorkerSecondsPerUnit":{"wood":2,"stone":4,"iron":6},
+ "carry":10,"walkSpeed":1.5,"handlingSeconds":12,
+ "workFraction":0.7,
+ "notes":"Hypotheses, not approved costs. Wear proportional to actual embodied construction materials and facility use, plus exposure. Repair requires material and labour including travel; unpaid work remains outstanding, no automatic destruction or global resource caps."
+}
