@@ -250,7 +250,7 @@ jobs:
           echo "E30 reproducible; household-paid physical civic services verified; economy not yet accepted"
   natural:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -268,3 +268,9 @@ jobs:
           node lab/e32-summary.cjs /tmp/flow-e32.json > /tmp/e32-summary.json
           cmp /tmp/e32-summary.json results/E32-candidate-natural-summary.json
           echo "E32 reproducible; physical node stock conserved with candidate regeneration"
+      - name: Reproduce E33 demand-aware resource assignment
+        run: |
+          node lab/flow.cjs 100 17,21,34 E33 > /tmp/flow-e33.json
+          node lab/e33-summary.cjs /tmp/flow-e33.json > /tmp/e33-summary.json
+          cmp /tmp/e33-summary.json results/E33-demand-summary.json
+          echo "E33 reproducible; voluntary demand-based raw collection and physical stock conserved"
