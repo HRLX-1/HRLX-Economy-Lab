@@ -308,3 +308,17 @@ jobs:
           node lab/e33-summary.cjs /tmp/flow-e35.json > /tmp/e35-summary.json
           cmp /tmp/e35-summary.json results/E35-market-summary.json
           echo "E35 reproducible; market-reserve policy rejected for severe food deficit"
+  industrial-proof:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Reproduce E36 industrial proof sensitivity
+        run: |
+          node lab/flow.cjs 100 17,21,34 E36 > /tmp/flow-e36.json
+          node lab/e36-summary.cjs /tmp/flow-e36.json > /tmp/e36-summary.json
+          cmp /tmp/e36-summary.json results/E36-proven-industry-summary.json
+          echo "E36 reproducible; industrial proof sensitivity rejected after measured balance regression"
