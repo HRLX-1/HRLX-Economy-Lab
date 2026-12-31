@@ -7,8 +7,9 @@ class ConstructionSite{
   this.rawId=id+':reserved';this.readyId=id+':prepared';this.siteId=id+':site';
   for(const [k,n] of Object.entries(cost)){if(!Number.isFinite(n)||n<0||!(k in p.preparationWorkerSecondsPerUnit))throw Error('invalid construction input');}
  }
- reserve(){if(this.reserved||Object.entries(this.cost).some(([k,n])=>this.l.stock(this.owner,k)<n))return false;
-  for(const [k,n] of Object.entries(this.cost))if(n>0)this.l.transfer(this.owner,this.rawId,k,n,'reserve project input');this.reserved=true;return true;
+ reserve(preparedAccount=null){if(this.reserved||Object.entries(this.cost).some(([k,n])=>this.l.stock(this.owner,k)+(preparedAccount&&['wood','stone','iron'].includes(k)?this.l.stock(preparedAccount,k):0)<n))return false;
+  if(preparedAccount)this.preparedFromPool={wood:0,stone:0,iron:0};
+  for(const [k,n] of Object.entries(this.cost))if(n>0){const ready=preparedAccount&&['wood','stone','iron'].includes(k)?Math.min(n,this.l.stock(preparedAccount,k)):0;if(ready){this.l.transfer(preparedAccount,this.readyId,k,ready,'reserve prepared project input');this.preparedFromPool[k]=ready;}if(n>ready)this.l.transfer(this.owner,this.rawId,k,n-ready,'reserve project input');}this.reserved=true;return true;
  }
  validate(workers,dt){if(!Number.isInteger(workers)||workers<0||!Number.isFinite(dt)||dt<0)throw Error('invalid assigned work');return this.reserved&&!this.completed;}
  prepare(workers,dt){if(!this.validate(workers,dt)||!workers)return 0;let budget=workers*dt,total=0;

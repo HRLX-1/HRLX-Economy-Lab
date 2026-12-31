@@ -7,8 +7,8 @@ class MaintenanceBook{
  outstanding(){return Object.fromEntries(keys.map(k=>[k,Math.max(0,this.due[k]-this.paid[k])]));}
  unitWork(k){return this.p.repairWorkerSecondsPerUnit[k]+(2*this.distance/this.p.walkSpeed+this.p.handlingSeconds)/this.p.carry;}
  fundedWork(){const o=this.outstanding();return keys.reduce((s,k)=>s+Math.min(o[k],this.l.stock(this.owner,k))*this.unitWork(k),0);}
- repair(workers,dt){if(!Number.isInteger(workers)||workers<0||!Number.isFinite(dt)||dt<0)throw Error('invalid repair work');let budget=workers*dt*this.p.workFraction;const done=zero(),o=this.outstanding();
-  for(const k of keys){const n=Math.min(o[k],this.l.stock(this.owner,k),budget/this.unitWork(k));if(n>0){this.l.remove(this.owner,k,n,'physically repaired infrastructure');this.paid[k]+=n;done[k]=n;budget-=n*this.unitWork(k);this.workerSeconds+=n*this.unitWork(k);}}
+ repair(workers,dt,factor=1){if(!Number.isInteger(workers)||workers<0||!Number.isFinite(dt)||dt<0)throw Error('invalid repair work');let budget=workers*dt*this.p.workFraction*factor;const done=zero(),o=this.outstanding();
+  for(const k of keys){const n=Math.min(o[k],this.l.stock(this.owner,k),budget/this.unitWork(k));if(n>0){this.l.remove(this.owner,k,n,'physically repaired infrastructure');this.paid[k]+=n;done[k]=n;budget-=n*this.unitWork(k);this.workerSeconds+=n*this.unitWork(k)/factor;}}
   return done;
  }
 }

@@ -71,3 +71,6 @@ Run `node lab/flow.cjs 100 17,21,34 E21`. The scenario policy distinguishes an u
 
 ### E22 — material throughput rather than arbitrary depot counts (candidate)
 Run `node lab/flow.cjs 100 17,21,34 E22`. Industrial qualification no longer requires unused depot slots. Fewer depots and more delivered material, but industry dominates because raw gathering alone is not industrial value added. See `docs/E22-INDUSTRY-AR.md`.
+
+### E23 — neutral research rate layer (no research center activated)
+Run `node lab/flow.cjs 100 17,21,34 E23`. Explicit per-realm rate channels separate base economy from future research effects; no-effect economic digest is exactly E22. Save includes effect identities. See `docs/E23-RESEARCH-AR.md`.
