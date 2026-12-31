@@ -415,7 +415,7 @@ jobs:
       - name: Reproduce E42 held-out comparison
         run: |
           node lab/flow.cjs 100 7,51,89 E42 > /tmp/flow-e42holdout.json
-          node lab/e42-summary.cjs /tmp/e42holdout.json > /tmp/e42holdout-summary.json
+          node lab/e42-summary.cjs /tmp/flow-e42holdout.json > /tmp/e42holdout-summary.json
           cmp /tmp/e42holdout-summary.json results/E42-holdout-summary.json
           echo "E42 holdout reproducible; disclosed isolated food deficit"
   recovery-diagnostics:
