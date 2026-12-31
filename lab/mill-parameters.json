@@ -1,0 +1,6 @@
+{
+ "version":"E34-nearby-mill-productivity",
+ "cost":{"wood":90,"stone":20},"work":40,"unlock":3,
+ "size":2,"farmSize":3,"radius":7,"multiplier":1.2,
+ "notes":"B83 nonlegacy mill near farms raises raw gathering rate 20%; legacy automatic food generation excluded. Lab compares harvest speed and harvested yield per biological crop cycle, without yield without seeds/tending/harvest, physical transport, nonstacking influence, material upkeep. Local farm cluster is synthetic; no extra duplication of food and no fishing bonus."
+}

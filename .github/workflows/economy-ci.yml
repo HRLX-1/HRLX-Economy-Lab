@@ -274,3 +274,23 @@ jobs:
           node lab/e33-summary.cjs /tmp/flow-e33.json > /tmp/e33-summary.json
           cmp /tmp/e33-summary.json results/E33-demand-summary.json
           echo "E33 reproducible; voluntary demand-based raw collection and physical stock conserved"
+  mills:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Reproduce E34a harvest-only mill sensitivity
+        run: |
+          node lab/flow.cjs 100 17,21,34 E34a > /tmp/flow-e34a.json
+          node lab/e34-summary.cjs /tmp/flow-e34a.json > /tmp/e34a-summary.json
+          cmp /tmp/e34a-summary.json results/E34a-harvest-mill-summary.json
+          echo "E34a reproducible; harvest-only effect weak"
+      - name: Reproduce E34 harvest-yield mill candidate
+        run: |
+          node lab/flow.cjs 100 17,21,34 E34 > /tmp/flow-e34.json
+          node lab/e34-summary.cjs /tmp/flow-e34.json > /tmp/e34-summary.json
+          cmp /tmp/e34-summary.json results/E34-yield-mill-summary.json
+          echo "E34 reproducible; nonstacking nearby mill service and actual harvest verified"
