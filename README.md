@@ -93,3 +93,4 @@ Run `node lab/flow.cjs 100 17,21,34 E24`. Same materials, actual labour and comp
 - E37: optional employment and army provisioning sensitivity; less idle worker time but worse food and service outcomes, rejected. [Arabic report](docs/E37-LABOUR-DEMAND-AR.md).
 - E38a/E38: optional food reserve and planting-policy sensitivity; no inventory cap, existing crops preserved. [Arabic report](docs/E38-FOOD-DEMAND-AR.md).
 - E39: independently upgrade funded bakery, shop, inn and barracks capacity after physical work; [Arabic report](docs/E39-SERVICE-TIERS-AR.md). More services and trade, worse military provisioning; not accepted as final balance.
+- E40: distinguish traders, swordsmen, archers and guards by physical training costs and capacities. [Arabic report](docs/E40-PROFESSIONS-AR.md). Functional proof; provisioning regression rejected.

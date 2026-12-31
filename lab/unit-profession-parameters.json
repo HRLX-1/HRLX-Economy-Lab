@@ -1,0 +1,16 @@
+{
+ "version":"E40-typed-training-tradehouse-guard",
+ "notes":"Actual B83 initial recruit costs and building costs. Lab training workload scaled proportionally to the current military training model (15s B83 -> 360 worker-seconds); same physical material and paid training. Traders consume food as workers and have B83 speed1.8; no simulated fighting outcome or free economic security benefit. Guardhouse and tradehouse independent level/slot hypotheses. General population housing remains current lab, separate B83 garrison layout not implemented.",
+ "tradehouse":{"cost":{"wood":150,"stone":30},"work":48,"unlock":1,"speed":1.8},
+ "guardhouse":{"cost":{"wood":100,"stone":30},"work":44,"unlock":1},
+ "trainingVariants":{
+  "swordsman":{"kind":"military","facility":"barracks","cost":{"food":60,"gold":20},"work":360},
+  "archer":{"kind":"military","facility":"barracks","cost":{"wood":35,"gold":30},"work":384},
+  "guard":{"kind":"military","facility":"guardhouse","cost":{"food":50,"gold":10},"work":360},
+  "trader":{"kind":"trader","facility":"tradehouse","cost":{"food":50,"wood":30},"work":384}
+ },
+ "definitions":{
+  "guardhouse":{"maxLevel":5,"capacity":[1,2,3,4,5],"upgrades":[{"cost":{"wood":130,"stone":50},"work":90},{"cost":{"wood":200,"stone":75,"iron":10},"work":145},{"cost":{"wood":300,"stone":120,"iron":20},"work":220},{"cost":{"wood":450,"stone":190,"iron":30},"work":345}]},
+  "tradehouse":{"maxLevel":5,"capacity":[1,2,3,4,5],"upgrades":[{"cost":{"wood":190,"stone":55},"work":110},{"cost":{"wood":280,"stone":90},"work":165},{"cost":{"wood":420,"stone":145,"iron":15},"work":255},{"cost":{"wood":620,"stone":220,"iron":30},"work":390}]}
+ }
+}

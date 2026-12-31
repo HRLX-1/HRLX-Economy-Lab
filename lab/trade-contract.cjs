@@ -7,10 +7,10 @@ class TradeContract{
  }
  reserve(){if(this.reserved||this.l.stock(this.seller,this.resource)<this.quantity||this.l.stock(this.buyer,'gold')<this.price)return false;
   this.l.transfer(this.seller,this.goods,this.resource,this.quantity,'reserve trade goods');this.l.transfer(this.buyer,this.payment,'gold',this.price,'reserve trade payment');this.reserved=true;return true;}
- advance(carriers,dt){
-  if(!Number.isInteger(carriers)||carriers<0||!Number.isFinite(dt)||dt<0)throw Error('invalid trade transport');
+ advance(carriers,dt,speedFactor=1){
+  if(!Number.isInteger(carriers)||carriers<0||!Number.isFinite(dt)||dt<0||!Number.isFinite(speedFactor)||speedFactor<=0)throw Error('invalid trade transport');
   if(!this.reserved||this.delivered>=this.quantity||!carriers)return 0;
-  const cycle=2*this.distance/this.p.walkSpeed+this.p.handlingSeconds;this.work+=carriers*dt;const lots=Math.floor(this.work/cycle);this.work-=lots*cycle;
+  const cycle=2*this.distance/(this.p.walkSpeed*speedFactor)+this.p.handlingSeconds;this.work+=carriers*dt;const lots=Math.floor(this.work/cycle);this.work-=lots*cycle;
   const n=Math.min(lots*this.p.carry,this.quantity-this.delivered);if(n<=0)return 0;
   const complete=this.delivered+n>=this.quantity,coins=complete?this.l.stock(this.payment,'gold'):Math.min(this.l.stock(this.payment,'gold'),this.price*n/this.quantity);
   this.l.transfer(this.goods,this.buyer,this.resource,n,'trade delivery');this.l.transfer(this.payment,this.seller,'gold',coins,'settled trade payment');this.delivered+=n;this.paid+=coins;if(complete)this.work=0;return n;

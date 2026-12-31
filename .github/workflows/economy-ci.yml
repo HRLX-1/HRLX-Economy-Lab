@@ -370,3 +370,17 @@ jobs:
           node lab/e39-summary.cjs /tmp/flow-e39.json > /tmp/e39-summary.json
           cmp /tmp/e39-summary.json results/E39-service-tiers-summary.json
           echo "E39 reproducible; service upgrades remain experimental"
+  professions:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Reproduce typed professions
+        run: |
+          node lab/flow.cjs 100 17,21,34 E40 > /tmp/flow-e40.json
+          node lab/e40-summary.cjs /tmp/flow-e40.json > /tmp/e40-summary.json
+          cmp /tmp/e40-summary.json results/E40-professions-summary.json
+          echo "E40 reproducible; typed professions functional, balance not accepted"
