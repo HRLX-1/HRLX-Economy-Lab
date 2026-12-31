@@ -1,0 +1,9 @@
+{
+ "version":"E32-physical-natural-stock",
+ "treeCountBySeed":{"17":3215,"21":2745,"34":3271},"defaultTreeCount":3215,"berryCount":79,"stoneCount":104,
+ "resources":{"wood":{"nodeYield":90},"food":{"nodeYield":150},"stone":{"nodeYield":280}},
+ "localFraction":{"wood":0.65,"food":0.45,"stone":0.67},
+ "surveyDistanceIncrement":16,
+ "renewal":{"B83":{"wood":900,"food":300,"stone":0},"candidate":{"wood":1800,"food":300,"stone":14400}},
+ "notes":"Actual B83 aggregate node counts and per-node yield/regen at study seeds. Synthetic geographic partition by existing terrain capacity, local fraction estimates based on actual nearby source observations. Unvisited survey zones preallocated, real travel work reveals them. No storage limit, no forced conquest, no shared cross-border coordinate model. Actual shape/overlap remains E31 geometry or game integration."
+}

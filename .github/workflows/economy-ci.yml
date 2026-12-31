@@ -248,3 +248,23 @@ jobs:
           node lab/e30-summary.cjs /tmp/flow-e30.json > /tmp/e30-summary.json
           cmp /tmp/e30-summary.json results/E30-civic-summary.json
           echo "E30 reproducible; household-paid physical civic services verified; economy not yet accepted"
+  natural:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Reproduce E32a B83 natural regeneration comparison
+        run: |
+          node lab/flow.cjs 100 17,21,34 E32a > /tmp/flow-e32a.json
+          node lab/e32-summary.cjs /tmp/flow-e32a.json > /tmp/e32a-summary.json
+          cmp /tmp/e32a-summary.json results/E32a-b83-natural-summary.json
+          echo "E32a reproducible; actual aggregate natural node budget and survey verified"
+      - name: Reproduce E32 candidate regeneration
+        run: |
+          node lab/flow.cjs 100 17,21,34 E32 > /tmp/flow-e32.json
+          node lab/e32-summary.cjs /tmp/flow-e32.json > /tmp/e32-summary.json
+          cmp /tmp/e32-summary.json results/E32-candidate-natural-summary.json
+          echo "E32 reproducible; physical node stock conserved with candidate regeneration"
