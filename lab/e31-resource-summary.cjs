@@ -1,0 +1,7 @@
+'use strict';
+const fs=require('fs');
+const files=process.argv.slice(2),runs=files.flatMap(f=>{const a=JSON.parse(fs.readFileSync(f,'utf8'));return a.runs.map(r=>({source:f.split('/').at(-1),...r}));});
+const rounded=x=>Math.round(x*1000)/1000,avg=a=>a.reduce((s,v)=>s+v,0)/a.length;
+const rows=runs.flatMap(r=>r.snapshots.map(s=>({source:r.source,seed:r.seed,realmCount:r.realmCount,workersPerRealm:r.workers,hours:s.hour,stoneRegenSeconds:r.stoneRegen,woodRegenSeconds:r.woodRegen??900,foodRegenSeconds:r.foodRegen??300,construction:r.construction,search:r.search,initial:r.initial,delivered:s.delivered,remaining:s.remaining,regrown:s.regrown,regrowths:s.regrowths,blocked:s.blocked,activeNodes:s.activeNodes,exhausted:s.exhausted,avgWorkerUtilization:rounded(avg(s.realms.map(q=>q.workerUtilization))*100),idleWorkerHours:rounded(s.realms.reduce((n,q)=>n+q.idleWorkerHours,0)),searchWorkerHours:rounded(s.realms.reduce((n,q)=>n+q.workersSearchingHours,0)),scoutTrips:s.realms.reduce((n,q)=>n+q.scoutTrips,0),avgTripDistance:rounded(avg(s.realms.map(q=>q.avgTripDistance))),maxDistance:rounded(Math.max(...s.realms.map(q=>q.maxDistance))),knownSitesByRealm:s.realms.map(q=>q.known),firstStoneEmptySeconds:r.firstEmpty?.stone??null,conserved:s.conserved})));
+for(const r of rows)if(!r.conserved)throw Error('resource conservation failure');
+console.log(JSON.stringify({runs:runs.length,checkpoints:rows.length,model:'B83 local geometry, aggregate independent stress only, not game engine runtime',rows},null,2));

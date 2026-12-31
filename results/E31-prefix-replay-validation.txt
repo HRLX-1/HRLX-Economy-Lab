@@ -1,0 +1,5 @@
+Runs: 91
+Unique checkpoints: 141
+Repeated matching checkpoints: 92
+All compared checkpoint dictionaries exactly identical.
+All natural stocks conserved at every checkpoint.
