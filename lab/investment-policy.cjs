@@ -3,9 +3,9 @@
 // Never a hard building permission or forced strategy. The ruler can choose other policies.
 function rankInvestmentRoutes(routes,preferred,{metrics:m,bakeries,bakeryCapacity,treasuryGold,householdGold,serviceWageCost,marketCapacity}){
  const blockedBuilds=[],penalties={},reasons={};
- if(bakeries>0&&m.serviceVisitsPerHour<bakeryCapacity){
+ if(bakeries>0&&(m.bakeryVisitsPerHour??m.serviceVisitsPerHour)<bakeryCapacity){
   blockedBuilds.push('bakery');reasons.bakery=treasuryGold<serviceWageCost&&householdGold<=0?'no working capital':'unused service throughput';
-  if(m.serviceVisitsPerHour<=0&&treasuryGold<serviceWageCost&&householdGold<=0)penalties.civil=.5;
+  if((m.bakeryVisitsPerHour??m.serviceVisitsPerHour)<=0&&treasuryGold<serviceWageCost&&householdGold<=0)penalties.civil=.5;
  }
  if(m.marketSlots>0&&m.tradeDeliveredPerHour<marketCapacity){
   blockedBuilds.push('market');reasons.market='unused transaction capacity';

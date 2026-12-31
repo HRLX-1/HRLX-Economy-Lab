@@ -25,7 +25,7 @@ function createE04(realms,{readinessRules=rules,industrialMetric=null}={}){
  function upgradeWork(r,id,n,dt){const done=infra.work(id,r.id,n,dt);if(done)invalidate(r);return done;}
  function sample(r,t,demand,trade){
   const h=history.get(r.id);
-  const entry={t,food:r.produced.food+r.trade.bought.food-r.trade.sold.food,material:r.produced.wood+r.produced.stone,trade,service:r.serviceVisits,demand:r.consumed.food+r.unmet.food};
+  const entry={t,food:r.produced.food+r.trade.bought.food-r.trade.sold.food,material:r.produced.wood+r.produced.stone,trade,service:r.serviceVisits,...(r.bakeryVisits!==undefined?{bakeryService:r.bakeryVisits}:{}),demand:r.consumed.food+r.unmet.food};
   h.push(entry);
   while(h.length>2&&h[1].t<=t-config.rateWindowSeconds)h.shift();
  }
@@ -38,7 +38,7 @@ function createE04(realms,{readinessRules=rules,industrialMetric=null}={}){
    ...(industrialMetric?{industrialServicePerHour:industrialMetric(r,rate('material'))}:{}),marketSlots:slots(r,'market'),tradeDeliveredPerHour:rate('trade'),depotSlots:slots(r,'depot'),
    housingSlots:slots(r,'house'),civilHousingSlots:capacities(r).civilHousingSlots,
    workersActive:sum(Object.values(r.workerJobs),n=>n),upgradedAssets:capacities(r).upgradedAssets,
-   serviceVisitsPerHour:rate('service'),militarySupplied:rate('food')>=rate('demand')?r.military:0};
+   serviceVisitsPerHour:rate('service'),...(r.bakeryVisits!==undefined?{bakeryVisitsPerHour:rate('bakeryService')}:{}),militarySupplied:rate('food')>=rate('demand')?r.military:0};
  }
  function qualify(r,t){if(r.stage>=5||!r.buildings.camp||history.get(r.id).length<2)return null;return readiness(r.stage+1,metrics(r,t),readinessRules);}
  function completed(r,type){if(definitions[type]){infra.add(type,r.id);invalidate(r);}}

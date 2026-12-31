@@ -192,7 +192,7 @@ jobs:
           echo "E23 neutral research layer exact; no center or automatic effect enabled"
   workshop:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -234,3 +234,17 @@ jobs:
           node lab/e28-summary.cjs /tmp/flow-e29.json > /tmp/e29-summary.json
           cmp /tmp/e29-summary.json results/E29-crop-summary.json
           echo "E29 reproducible; broad crop allocation policy rejected"
+  civic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Reproduce E30 physical civic services
+        run: |
+          node lab/flow.cjs 100 17,21,34 E30 > /tmp/flow-e30.json
+          node lab/e30-summary.cjs /tmp/flow-e30.json > /tmp/e30-summary.json
+          cmp /tmp/e30-summary.json results/E30-civic-summary.json
+          echo "E30 reproducible; household-paid physical civic services verified; economy not yet accepted"

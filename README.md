@@ -83,3 +83,4 @@ Run `node lab/flow.cjs 100 17,21,34 E24`. Same materials, actual labour and comp
 - E27: active-service-time sensitivity experiment; worsened trade and did not resolve missing demand. [Arabic report](docs/E27-ACTIVE-SERVICE-AR.md). E26 retained as working baseline.
 - E28: shoreline fishing pier as independent food workplace with actual worker transport, cost, upkeep and research-ready rate. [Arabic report](docs/E28-FISHING-AR.md).
 - E29: actual farm work allocation sensitivity; broad redistribution worsened food deficit and trade. [Arabic report](docs/E29-CROP-WORK-AR.md). E28 retained pending focused fix.
+- E30: independent shop and inn with actual inputs, carrier work, civic wages, household cash and paid visits. [Arabic report](docs/E30-CIVIC-SERVICES-AR.md). Retains E28 and records E29a narrow sensitivity.

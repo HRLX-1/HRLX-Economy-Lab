@@ -1,0 +1,10 @@
+{
+ "version":"E30-physical-civic-services",
+ "staffSlots":2,"visitWorkerSeconds":10,"wageGoldPerWorkerSecond":0.0125,
+ "carry":10,"walkSpeed":1.5,"handlingSeconds":12,
+ "types":{
+  "shop":{"cost":{"wood":90,"stone":25},"work":36,"unlock":2,"inputs":{"wood":2},"price":0.24,"needGainPer10s":0.08,"needThreshold":0.45},
+  "inn":{"cost":{"wood":110,"stone":40},"work":40,"unlock":3,"inputs":{"food":3,"wood":1},"price":0.4,"needGainPer10s":0.05,"needThreshold":0.45}
+ },
+ "notes":"B83 actual costs, build time x2 labour seconds, service ingredient quantities, relative prices bakery:shop:inn=3:3:5 and need gains. Candidate prices scaled to current E07 bakery price .24/cycle. Physical transport, active staff, household pay and treasury wage; no automatic currency issuance. Outstanding requests capped at one per resident per need, a cohort approximation of B83 personal bounded needs, not a stock/resource cap."
+}
