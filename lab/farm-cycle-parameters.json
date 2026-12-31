@@ -1,0 +1,15 @@
+{
+ "version":"E13-crop-cycle",
+ "daySeconds":1200,
+ "prepareWorkerSeconds":60,
+ "growSeconds":1200,
+ "tendWorkerSeconds":30,
+ "harvestWorkerSeconds":45,
+ "seedFood":2,
+ "yieldFood":336,
+ "carry":10,
+ "walkSpeed":1.5,
+ "handlingSeconds":12,
+ "workFraction":0.7,
+ "notes":"B83 day=1200 seconds; growth for one simulated day is an experimental biological cycle, not a level timer. Yield derived from B83 farm rate 0.40 * 0.70 active fraction *1200s=336 per plot before labour and transport. Seeds use existing food; labour phases, harvest and delivery required; plots grow asynchronously."
+}

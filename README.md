@@ -41,3 +41,6 @@ Run `node lab/flow.cjs 100 17,21,34 E11`. A single productive market can qualify
 
 ### E12 — varied natural resource opportunities (candidate)
 Run `node lab/flow.cjs 100 17,21,34 E12`. Starting geography has distinct physical work positions and transport distance; resource deliveries, not stock caps, change by location. Real exchange rose 30% compared with E11 yet ceased after 24h. See `docs/E12-TERRAIN-AR.md`.
+
+### E13 — planted crops, tending, harvest and delivery (candidate)
+Run `node lab/flow.cjs 100 17,21,34 E13`. One experimental crop growth cycle uses the B83 day length; actual seed, labour and delivery are required. Trade persisted after hour 24 for the first time, but initial food shortages remain. See `docs/E13-CROP-AR.md`.

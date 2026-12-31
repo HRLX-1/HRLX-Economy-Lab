@@ -92,3 +92,9 @@ jobs:
           node lab/e12-summary.cjs /tmp/flow-e12.json > /tmp/e12-summary.json
           cmp /tmp/e12-summary.json results/E12-terrain-summary.json
           echo "E12 reproducible; physical terrain work positions validated; long-run demand rejected"
+      - name: Reproduce E13 crop seed, growth, harvest and delivery
+        run: |
+          node lab/flow.cjs 100 17,21,34 E13 > /tmp/flow-e13.json
+          node lab/e13-summary.cjs /tmp/flow-e13.json > /tmp/e13-summary.json
+          cmp /tmp/e13-summary.json results/E13-crop-summary.json
+          echo "E13 reproducible; crop conservation and sustained trade validated; early food shortages rejected"
