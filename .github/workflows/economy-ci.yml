@@ -228,3 +228,9 @@ jobs:
           node lab/e28-summary.cjs /tmp/flow-e28.json > /tmp/e28-summary.json
           cmp /tmp/e28-summary.json results/E28-fish-summary.json
           echo "E28 reproducible; coastal capacity and real delivered catch verified; new allocation issue exposed"
+      - name: Reproduce E29 actual crop work allocation sensitivity
+        run: |
+          node lab/flow.cjs 100 17,21,34 E29 > /tmp/flow-e29.json
+          node lab/e28-summary.cjs /tmp/flow-e29.json > /tmp/e29-summary.json
+          cmp /tmp/e29-summary.json results/E29-crop-summary.json
+          echo "E29 reproducible; broad crop allocation policy rejected"
