@@ -1,0 +1,15 @@
+✔ ledger: credit/debit/transfer, reject invalid, account exact (3.404541ms)
+✔ no artificial global cap (1.193585ms)
+✔ capture: contest freezes, leave before capture decays, owner persists after units leave (0.739933ms)
+✔ infinite mine: exactly proportional productive worker seconds, actual slots, no remote or preclaim yield (0.231178ms)
+✔ shipment: raw ore not spendable before delivery; conservation on settlement; no duplicate delivery (2.04718ms)
+✔ trade: actual goods/coins exchanged with no mint, no overdraft; equal rule for A/B (1.514903ms)
+✔ building upgrade independent of kingdom stage and cannot exceed unlocked stage (0.119683ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 233.098522

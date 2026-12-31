@@ -1,0 +1,12 @@
+{
+  "version": "E01-primitive-hypotheses",
+  "units": "real simulation seconds and abstract resource units",
+  "provenance": "B83 initial known rates as starting hypotheses; new mine logistics and capacities are experimental, not game rules",
+  "start": {"food":200,"wood":200,"stone":100,"gold":0,"iron":0},
+  "workRate":{"food":0.58,"wood":0.6,"stone":0.42,"gold":0.3,"iron":0.28},
+  "workforceCost":{"food":50},
+  "consumptionPerSecond":{"workerFood":0.035,"militaryFood":0.045,"civilFood":0.025},
+  "mine":{"captureSeconds":24,"setupWorkerSeconds":30,"carry":10,"walkSpeed":1.5,"sizeSlots":{"small":2,"medium":3,"large":5}},
+  "building":{"farm":{"baseCost":{"wood":70},"baseSlots":3,"effByLevel":[1,1.1,1.2,1.3,1.4],"slotsByLevel":[3,3,4,4,5]}},
+  "targetMinutes":[[5,15],[30,60],[120,240],[360,720],[900,1800]]
+}

@@ -1,0 +1,289 @@
+{
+  "type": "component-only experimental",
+  "parameters": "E01-primitive-hypotheses",
+  "stepSeconds": 3,
+  "scenarios": [
+    {
+      "name": "near-partial",
+      "size": "medium",
+      "workers": 1,
+      "carriers": 1,
+      "distance": 15,
+      "resource": "gold",
+      "captureAt": 24,
+      "results": [
+        {
+          "hours": 1,
+          "extracted": 1063.7999999999859,
+          "delivered": 1060,
+          "storage": 3.80000000000023,
+          "inTransit": 0,
+          "carrierIdleSeconds": 1356,
+          "totalLabor": 2
+        },
+        {
+          "hours": 5,
+          "extracted": 5383.799999999772,
+          "delivered": 5380,
+          "storage": 3.8000000000011678,
+          "inTransit": 0,
+          "carrierIdleSeconds": 6684,
+          "totalLabor": 2
+        },
+        {
+          "hours": 24,
+          "extracted": 25903.800000010717,
+          "delivered": 25900,
+          "storage": 3.800000000005623,
+          "inTransit": 0,
+          "carrierIdleSeconds": 31992,
+          "totalLabor": 2
+        },
+        {
+          "hours": 100,
+          "extracted": 107983.79999980026,
+          "delivered": 107980,
+          "storage": 3.8000000000234433,
+          "inTransit": 0,
+          "carrierIdleSeconds": 133224,
+          "totalLabor": 2
+        }
+      ]
+    },
+    {
+      "name": "near-full",
+      "size": "medium",
+      "workers": 3,
+      "carriers": 1,
+      "distance": 15,
+      "resource": "gold",
+      "captureAt": 24,
+      "results": [
+        {
+          "hours": 1,
+          "extracted": 3209.399999999946,
+          "delivered": 1690,
+          "storage": 1509.4000000000326,
+          "inTransit": 10,
+          "carrierIdleSeconds": 21,
+          "totalLabor": 4
+        },
+        {
+          "hours": 5,
+          "extracted": 16169.40000000176,
+          "delivered": 8550,
+          "storage": 7619.399999999255,
+          "inTransit": 0,
+          "carrierIdleSeconds": 21,
+          "totalLabor": 4
+        },
+        {
+          "hours": 24,
+          "extracted": 77729.39999995776,
+          "delivered": 41120,
+          "storage": 36599.400000004454,
+          "inTransit": 10,
+          "carrierIdleSeconds": 21,
+          "totalLabor": 4
+        },
+        {
+          "hours": 100,
+          "extracted": 323969.400000732,
+          "delivered": 171410,
+          "storage": 152559.39999998498,
+          "inTransit": 0,
+          "carrierIdleSeconds": 21,
+          "totalLabor": 4
+        }
+      ]
+    },
+    {
+      "name": "far-full",
+      "size": "medium",
+      "workers": 3,
+      "carriers": 1,
+      "distance": 90,
+      "resource": "gold",
+      "captureAt": 24,
+      "results": [
+        {
+          "hours": 1,
+          "extracted": 3209.399999999946,
+          "delivered": 300,
+          "storage": 2909.3999999999623,
+          "inTransit": 0,
+          "carrierIdleSeconds": 21,
+          "totalLabor": 4
+        },
+        {
+          "hours": 5,
+          "extracted": 16169.40000000176,
+          "delivered": 1500,
+          "storage": 14669.400000001493,
+          "inTransit": 0,
+          "carrierIdleSeconds": 21,
+          "totalLabor": 4
+        },
+        {
+          "hours": 24,
+          "extracted": 77729.39999995776,
+          "delivered": 7200,
+          "storage": 70529.39999996201,
+          "inTransit": 0,
+          "carrierIdleSeconds": 21,
+          "totalLabor": 4
+        },
+        {
+          "hours": 100,
+          "extracted": 323969.400000732,
+          "delivered": 30000,
+          "storage": 293969.4000006641,
+          "inTransit": 0,
+          "carrierIdleSeconds": 21,
+          "totalLabor": 4
+        }
+      ]
+    },
+    {
+      "name": "far-two-carriers",
+      "size": "medium",
+      "workers": 3,
+      "carriers": 2,
+      "distance": 90,
+      "resource": "gold",
+      "captureAt": 24,
+      "results": [
+        {
+          "hours": 1,
+          "extracted": 3209.399999999946,
+          "delivered": 600,
+          "storage": 2609.399999999984,
+          "inTransit": 0,
+          "carrierIdleSeconds": 51,
+          "totalLabor": 5
+        },
+        {
+          "hours": 5,
+          "extracted": 16169.40000000176,
+          "delivered": 3000,
+          "storage": 13169.400000001167,
+          "inTransit": 0,
+          "carrierIdleSeconds": 51,
+          "totalLabor": 5
+        },
+        {
+          "hours": 24,
+          "extracted": 77729.39999995776,
+          "delivered": 14400,
+          "storage": 63329.39999996722,
+          "inTransit": 0,
+          "carrierIdleSeconds": 51,
+          "totalLabor": 5
+        },
+        {
+          "hours": 100,
+          "extracted": 323969.400000732,
+          "delivered": 60000,
+          "storage": 263969.4000005808,
+          "inTransit": 0,
+          "carrierIdleSeconds": 51,
+          "totalLabor": 5
+        }
+      ]
+    },
+    {
+      "name": "large-balanced",
+      "size": "large",
+      "workers": 5,
+      "carriers": 4,
+      "distance": 90,
+      "resource": "iron",
+      "captureAt": 24,
+      "results": [
+        {
+          "hours": 1,
+          "extracted": 4997.999999999888,
+          "delivered": 1200,
+          "storage": 3797.9999999999204,
+          "inTransit": 0,
+          "carrierIdleSeconds": 90,
+          "totalLabor": 9
+        },
+        {
+          "hours": 5,
+          "extracted": 25158.00000000269,
+          "delivered": 6000,
+          "storage": 19158.000000002165,
+          "inTransit": 0,
+          "carrierIdleSeconds": 90,
+          "totalLabor": 9
+        },
+        {
+          "hours": 24,
+          "extracted": 120917.99999994293,
+          "delivered": 28800,
+          "storage": 92117.99999995127,
+          "inTransit": 0,
+          "carrierIdleSeconds": 90,
+          "totalLabor": 9
+        },
+        {
+          "hours": 100,
+          "extracted": 503958.00000096945,
+          "delivered": 120000,
+          "storage": 383958.00000083586,
+          "inTransit": 0,
+          "carrierIdleSeconds": 90,
+          "totalLabor": 9
+        }
+      ]
+    },
+    {
+      "name": "small-far",
+      "size": "small",
+      "workers": 2,
+      "carriers": 2,
+      "distance": 90,
+      "resource": "iron",
+      "captureAt": 24,
+      "results": [
+        {
+          "hours": 1,
+          "extracted": 1994.1600000000233,
+          "delivered": 590,
+          "storage": 1394.1600000000008,
+          "inTransit": 10,
+          "carrierIdleSeconds": 78,
+          "totalLabor": 4
+        },
+        {
+          "hours": 5,
+          "extracted": 10058.160000000858,
+          "delivered": 2990,
+          "storage": 7058.160000000485,
+          "inTransit": 10,
+          "carrierIdleSeconds": 78,
+          "totalLabor": 4
+        },
+        {
+          "hours": 24,
+          "extracted": 48362.16000000749,
+          "delivered": 14390,
+          "storage": 33962.16000000712,
+          "inTransit": 10,
+          "carrierIdleSeconds": 78,
+          "totalLabor": 4
+        },
+        {
+          "hours": 100,
+          "extracted": 201578.15999944485,
+          "delivered": 59990,
+          "storage": 141578.15999956478,
+          "inTransit": 10,
+          "carrierIdleSeconds": 78,
+          "totalLabor": 4
+        }
+      ]
+    }
+  ]
+}

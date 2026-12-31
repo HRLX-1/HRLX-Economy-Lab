@@ -1,0 +1,8 @@
+*.zip
+*.html
+*.tmp
+*.log
+node_modules/
+private/
+b83-readonly/
+.env
