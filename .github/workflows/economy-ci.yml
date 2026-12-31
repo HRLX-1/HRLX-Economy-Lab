@@ -116,3 +116,9 @@ jobs:
           node lab/e16-summary.cjs /tmp/flow-e16.json > /tmp/e16-summary.json
           cmp /tmp/e16-summary.json results/E16-maintenance-summary.json
           echo "E16 reproducible; real maintenance generates continuing demand; balance still candidate"
+      - name: Reproduce E17 post-stage opportunity investing
+        run: |
+          node lab/flow.cjs 100 17,21,34 E17 > /tmp/flow-e17.json
+          node lab/e17-summary.cjs /tmp/flow-e17.json > /tmp/e17-summary.json
+          cmp /tmp/e17-summary.json results/E17-post-stage-summary.json
+          echo "E17 reproducible; voluntary post-stage investments completed; economy remains candidate"

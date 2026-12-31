@@ -53,3 +53,6 @@ Run `node lab/flow.cjs 100 17,21,34 E15`. Existing farms start with staggered pl
 
 ### E16 — embodied-material and use-based maintenance (candidate)
 Run `node lab/flow.cjs 100 17,21,34 E16`. Actual materials and repair worker time support recurring demand. 567 completed trade contracts after hour 24 versus 67 in E15; no resource cap or wealth penalty. See `docs/E16-MAINTENANCE-AR.md`.
+
+### E17 — optional investment after level five (candidate)
+Run `node lab/flow.cjs 100 17,21,34 E17`. Actual unfilled trade, occupied housing and service utilisation inform optional investment after the final stage. 159 post-stage projects completed without mandated spending; 331 trade contracts after hour 24. See `docs/E17-POST-STAGE-AR.md`.
