@@ -38,3 +38,6 @@ Run `node lab/flow.cjs 100 17,21,34 E10`. Goods and gold are escrowed, actual wo
 
 ### E11 — operating trade eligibility (candidate)
 Run `node lab/flow.cjs 100 17,21,34 E11`. A single productive market can qualify if delivered trade throughput and other conditions are met; an idle market count cannot. Seven realms qualified for the commercial route at level 5 (zero in E10). Trade still ceased after 24h. See `docs/E11-READINESS-AR.md`.
+
+### E12 — varied natural resource opportunities (candidate)
+Run `node lab/flow.cjs 100 17,21,34 E12`. Starting geography has distinct physical work positions and transport distance; resource deliveries, not stock caps, change by location. Real exchange rose 30% compared with E11 yet ceased after 24h. See `docs/E12-TERRAIN-AR.md`.

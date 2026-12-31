@@ -86,3 +86,9 @@ jobs:
           node lab/e10-summary.cjs /tmp/flow-e11.json > /tmp/e11-summary.json
           cmp /tmp/e11-summary.json results/E11-readiness-summary.json
           echo "E11 reproducible; commercial path restored with real deliveries; long-run economy rejected"
+      - name: Reproduce E12 geographic source capacity and physical delivery
+        run: |
+          node lab/flow.cjs 100 17,21,34 E12 > /tmp/flow-e12.json
+          node lab/e12-summary.cjs /tmp/flow-e12.json > /tmp/e12-summary.json
+          cmp /tmp/e12-summary.json results/E12-terrain-summary.json
+          echo "E12 reproducible; physical terrain work positions validated; long-run demand rejected"

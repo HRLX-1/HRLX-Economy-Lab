@@ -1,0 +1,3 @@
+'use strict';
+const fs=require('fs'),x=JSON.parse(fs.readFileSync(process.argv[2],'utf8')),rnd=n=>Math.round(n*1000)/1000;
+console.log(JSON.stringify({version:x.version,checkpoints:x.runs.flatMap(run=>run.checkpoints.map(c=>({seed:run.seed,mixedStart:run.mixedStart,hours:c.hours,conserved:c.conserved,realms:c.realms.map(r=>({profile:r.profile,terrain:r.terrain,naturalSlots:r.naturalSlots,stage:r.stage,times:r.stages.map(s=>[s.stage,s.t]),population:[r.workers,r.military,r.civilians,r.demographics.trainees],stock:Object.values(r.stock).map(rnd),produced:Object.values(r.produced).map(rnd),unmet:rnd(r.unmet.food),trade:r.tradeFlow,earned:rnd(r.trade.earned),paid:rnd(r.trade.paid),jobs:r.workerJobs,preparedCivilFood:rnd(r.preparedCivilFood)}))})))}));

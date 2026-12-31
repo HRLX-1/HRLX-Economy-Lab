@@ -1,0 +1,12 @@
+{
+ "version":"E12-natural-resource-opportunities",
+ "terrainProfiles":[
+  {"id":"forest","slots":{"food":3,"wood":8,"stone":2}},
+  {"id":"rocky","slots":{"food":2,"wood":2,"stone":8}},
+  {"id":"fertile","slots":{"food":6,"wood":3,"stone":2}},
+  {"id":"mixed","slots":{"food":4,"wood":5,"stone":4}},
+  {"id":"upland","slots":{"food":2,"wood":2,"stone":6}}
+ ],
+ "siteDistanceIncrement":8,
+ "notes":"Scenario-local work positions, not game limits or resource reserve caps. A site remains productive; new discovered/accessed sites may be added. Geography rotated by seed/locale independently of ruler profile; no mandatory occupation. Synthetic scenario survey, not B83 map extraction."
+}
