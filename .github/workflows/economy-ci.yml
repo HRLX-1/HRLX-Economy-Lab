@@ -322,3 +322,17 @@ jobs:
           node lab/e36-summary.cjs /tmp/flow-e36.json > /tmp/e36-summary.json
           cmp /tmp/e36-summary.json results/E36-proven-industry-summary.json
           echo "E36 reproducible; industrial proof sensitivity rejected after measured balance regression"
+  labour-demand:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Reproduce E37 employment demand sensitivity
+        run: |
+          node lab/flow.cjs 100 17,21,34 E37 > /tmp/flow-e37.json
+          node lab/e37-summary.cjs /tmp/flow-e37.json > /tmp/e37-summary.json
+          cmp /tmp/e37-summary.json results/E37-labour-summary.json
+          echo "E37 reproducible; employment sensitivity rejected after balance regression"

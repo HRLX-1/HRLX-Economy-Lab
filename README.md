@@ -90,3 +90,4 @@ Run `node lab/flow.cjs 100 17,21,34 E24`. Same materials, actual labour and comp
 - E34: nearby mill as an independent constructed and maintained asset; compare harvest speed versus harvest yield without automatic food. [Arabic report](docs/E34-MILL-AR.md). [E33 trade audit](docs/E33-TRADE-AUDIT-AR.md).
 - E35: align public market reserve with active material obligations and goods in transit. [Arabic report](docs/E35-MARKET-RESERVE-AR.md). Rejected due food deficit despite increased contracts.
 - E36: industrial capability evidence from actually completed workshop service, not current raw collection. [Arabic report](docs/E36-PROVEN-INDUSTRY-AR.md). Rejected after comparative balance test.
+- E37: optional employment and army provisioning sensitivity; less idle worker time but worse food and service outcomes, rejected. [Arabic report](docs/E37-LABOUR-DEMAND-AR.md).
