@@ -1,0 +1,1549 @@
+[
+  {
+    "version": "E33-demand-aware-raw-assignment",
+    "worlds": 6,
+    "numberOfRealmCheckpoints": 390,
+    "rounds": [
+      {
+        "hours": 1,
+        "conserved": true,
+        "stage": {
+          "0": 0,
+          "1": 21,
+          "2": 9,
+          "3": 0,
+          "4": 0,
+          "5": 0
+        },
+        "resources": {
+          "food": {
+            "stock": 14594.842,
+            "produced": 74330,
+            "consumed": 56638.28,
+            "unmet": 0
+          },
+          "wood": {
+            "stock": 5759.768,
+            "produced": 22000,
+            "consumed": 545.212,
+            "unmet": 0.485
+          },
+          "stone": {
+            "stock": 6493.203,
+            "produced": 9440,
+            "consumed": 6.727,
+            "unmet": 0
+          },
+          "gold": {
+            "stock": 1044.865,
+            "produced": 0,
+            "consumed": 0,
+            "unmet": 0
+          },
+          "iron": {
+            "stock": 360,
+            "produced": 0,
+            "consumed": 0,
+            "unmet": 0
+          }
+        },
+        "population": {
+          "workers": 318,
+          "military": 72,
+          "civilians": 206,
+          "traders": 0
+        },
+        "contracts": 66,
+        "services": 229,
+        "idleWorkerHours": 8.45
+      },
+      {
+        "hours": 5,
+        "conserved": true,
+        "stage": {
+          "0": 0,
+          "1": 1,
+          "2": 7,
+          "3": 11,
+          "4": 10,
+          "5": 1
+        },
+        "resources": {
+          "food": {
+            "stock": 76361.583,
+            "produced": 688096,
+            "consumed": 573512,
+            "unmet": 0
+          },
+          "wood": {
+            "stock": 8732.105,
+            "produced": 134650,
+            "consumed": 4704.135,
+            "unmet": 11.766
+          },
+          "stone": {
+            "stock": 14139.566,
+            "produced": 55340,
+            "consumed": 341.347,
+            "unmet": 0
+          },
+          "gold": {
+            "stock": 6435.15,
+            "produced": 0,
+            "consumed": 0,
+            "unmet": 0
+          },
+          "iron": {
+            "stock": 1040,
+            "produced": 0,
+            "consumed": 0,
+            "unmet": 0
+          }
+        },
+        "population": {
+          "workers": 712,
+          "military": 72,
+          "civilians": 847,
+          "traders": 0
+        },
+        "contracts": 688,
+        "services": 1594,
+        "idleWorkerHours": 253.183
+      },
+      {
+        "hours": 24,
+        "conserved": true,
+        "stage": {
+          "0": 0,
+          "1": 0,
+          "2": 1,
+          "3": 1,
+          "4": 1,
+          "5": 27
+        },
+        "resources": {
+          "food": {
+            "stock": 1296454.833,
+            "produced": 8103550,
+            "consumed": 6684387.66,
+            "unmet": 0
+          },
+          "wood": {
+            "stock": 4776.283,
+            "produced": 458320,
+            "consumed": 62546.519,
+            "unmet": 112.572
+          },
+          "stone": {
+            "stock": 12990.579,
+            "produced": 99240,
+            "consumed": 7852.806,
+            "unmet": 0
+          },
+          "gold": {
+            "stock": 28337.613,
+            "produced": 0,
+            "consumed": 0,
+            "unmet": 0
+          },
+          "iron": {
+            "stock": 1327.174,
+            "produced": 0,
+            "consumed": 12.826,
+            "unmet": 0
+          }
+        },
+        "population": {
+          "workers": 1497,
+          "military": 460,
+          "civilians": 1526,
+          "traders": 0
+        },
+        "contracts": 2207,
+        "services": 15293,
+        "idleWorkerHours": 5389.442
+      },
+      {
+        "hours": 100,
+        "conserved": true,
+        "stage": {
+          "0": 0,
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 30
+        },
+        "resources": {
+          "food": {
+            "stock": 13200511.818,
+            "produced": 53970672,
+            "consumed": 40630200.453,
+            "unmet": 141.867
+          },
+          "wood": {
+            "stock": 4552.662,
+            "produced": 1159500,
+            "consumed": 712896.652,
+            "unmet": 197.249
+          },
+          "stone": {
+            "stock": 3214.904,
+            "produced": 132850,
+            "consumed": 45903.481,
+            "unmet": 0
+          },
+          "gold": {
+            "stock": 71943.793,
+            "produced": 0,
+            "consumed": 0,
+            "unmet": 0
+          },
+          "iron": {
+            "stock": 1306.05,
+            "produced": 0,
+            "consumed": 63.95,
+            "unmet": 0
+          }
+        },
+        "population": {
+          "workers": 1646,
+          "military": 590,
+          "civilians": 1553,
+          "traders": 0
+        },
+        "contracts": 8535,
+        "services": 269761,
+        "idleWorkerHours": 31407.508
+      }
+    ],
+    "timesMinutesFromStartExcludingInitial": {
+      "1": {
+        "n": 24,
+        "min": 3.5,
+        "median": 6,
+        "max": 8.5
+      },
+      "2": {
+        "n": 24,
+        "min": 58,
+        "median": 78.75,
+        "max": 319
+      },
+      "3": {
+        "n": 30,
+        "min": 76.5,
+        "median": 174.25,
+        "max": 1859.5
+      },
+      "4": {
+        "n": 30,
+        "min": 174.5,
+        "median": 411.5,
+        "max": 2076.5
+      },
+      "5": {
+        "n": 30,
+        "min": 286,
+        "median": 676.25,
+        "max": 2202.5
+      }
+    },
+    "finalByProfile": {
+      "agricultural": {
+        "reachedFive": 6,
+        "foodDeficit": 0,
+        "contracts": 1006,
+        "services": 378,
+        "workforce": 521,
+        "army": 18
+      },
+      "commercial": {
+        "reachedFive": 6,
+        "foodDeficit": 0,
+        "contracts": 2650,
+        "services": 368,
+        "workforce": 264,
+        "army": 18
+      },
+      "military": {
+        "reachedFive": 6,
+        "foodDeficit": 141.867,
+        "contracts": 2434,
+        "services": 268393,
+        "workforce": 305,
+        "army": 530
+      },
+      "industrial": {
+        "reachedFive": 6,
+        "foodDeficit": 0,
+        "contracts": 1263,
+        "services": 280,
+        "workforce": 239,
+        "army": 12
+      },
+      "balanced": {
+        "reachedFive": 6,
+        "foodDeficit": 0,
+        "contracts": 1182,
+        "services": 342,
+        "workforce": 317,
+        "army": 12
+      }
+    },
+    "shortages": [
+      {
+        "seed": 17,
+        "mixedStart": false,
+        "profile": "military",
+        "amount": 141.867
+      }
+    ]
+  },
+  {
+    "version": "E38-demand-aware-food-E38a",
+    "worlds": 6,
+    "numberOfRealmCheckpoints": 390,
+    "rounds": [
+      {
+        "hours": 1,
+        "conserved": true,
+        "stage": {
+          "0": 0,
+          "1": 21,
+          "2": 9,
+          "3": 0,
+          "4": 0,
+          "5": 0
+        },
+        "resources": {
+          "food": {
+            "stock": 14942.192,
+            "produced": 74340,
+            "consumed": 56531.1,
+            "unmet": 0
+          },
+          "wood": {
+            "stock": 5877.689,
+            "produced": 21800,
+            "consumed": 545.485,
+            "unmet": 0.512
+          },
+          "stone": {
+            "stock": 6381.154,
+            "produced": 9350,
+            "consumed": 6.492,
+            "unmet": 0
+          },
+          "gold": {
+            "stock": 1089.865,
+            "produced": 0,
+            "consumed": 0,
+            "unmet": 0
+          },
+          "iron": {
+            "stock": 360,
+            "produced": 0,
+            "consumed": 0,
+            "unmet": 0
+          }
+        },
+        "population": {
+          "workers": 319,
+          "military": 72,
+          "civilians": 195,
+          "traders": 0
+        },
+        "contracts": 66,
+        "services": 229,
+        "idleWorkerHours": 8.467
+      },
+      {
+        "hours": 5,
+        "conserved": true,
+        "stage": {
+          "0": 0,
+          "1": 2,
+          "2": 6,
+          "3": 12,
+          "4": 10,
+          "5": 0
+        },
+        "resources": {
+          "food": {
+            "stock": 63804.633,
+            "produced": 662750,
+            "consumed": 561561.74,
+            "unmet": 0
+          },
+          "wood": {
+            "stock": 11148.557,
+            "produced": 134640,
+            "consumed": 4703.181,
+            "unmet": 12.397
+          },
+          "stone": {
+            "stock": 15205.379,
+            "produced": 55350,
+            "consumed": 327.327,
+            "unmet": 0
+          },
+          "gold": {
+            "stock": 6336.405,
+            "produced": 0,
+            "consumed": 0,
+            "unmet": 0
+          },
+          "iron": {
+            "stock": 1040,
+            "produced": 0,
+            "consumed": 0,
+            "unmet": 0
+          }
+        },
+        "population": {
+          "workers": 712,
+          "military": 72,
+          "civilians": 791,
+          "traders": 0
+        },
+        "contracts": 675,
+        "services": 1609,
+        "idleWorkerHours": 250.217
+      },
+      {
+        "hours": 24,
+        "conserved": true,
+        "stage": {
+          "0": 0,
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 2,
+          "5": 28
+        },
+        "resources": {
+          "food": {
+            "stock": 152157.275,
+            "produced": 6519520,
+            "consumed": 6241573.932,
+            "unmet": 252.687
+          },
+          "wood": {
+            "stock": 4829.346,
+            "produced": 461190,
+            "consumed": 50392.748,
+            "unmet": 43.43
+          },
+          "stone": {
+            "stock": 13541.448,
+            "produced": 108340,
+            "consumed": 8071.171,
+            "unmet": 0
+          },
+          "gold": {
+            "stock": 30057.287,
+            "produced": 0,
+            "consumed": 0,
+            "unmet": 0
+          },
+          "iron": {
+            "stock": 1333.312,
+            "produced": 0,
+            "consumed": 16.688,
+            "unmet": 0
+          }
+        },
+        "population": {
+          "workers": 1500,
+          "military": 500,
+          "civilians": 1268,
+          "traders": 0
+        },
+        "contracts": 2657,
+        "services": 8450,
+        "idleWorkerHours": 5689.325
+      },
+      {
+        "hours": 100,
+        "conserved": true,
+        "stage": {
+          "0": 0,
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 2,
+          "5": 28
+        },
+        "resources": {
+          "food": {
+            "stock": 300089.878,
+            "produced": 43596106,
+            "consumed": 43119442.253,
+            "unmet": 252.687
+          },
+          "wood": {
+            "stock": 4807.457,
+            "produced": 1283490,
+            "consumed": 654115.919,
+            "unmet": 148.946
+          },
+          "stone": {
+            "stock": 6665.27,
+            "produced": 141280,
+            "consumed": 43090.901,
+            "unmet": 0
+          },
+          "gold": {
+            "stock": 111718.148,
+            "produced": 0,
+            "consumed": 0,
+            "unmet": 0
+          },
+          "iron": {
+            "stock": 1294.894,
+            "produced": 0,
+            "consumed": 75.106,
+            "unmet": 0
+          }
+        },
+        "population": {
+          "workers": 2306,
+          "military": 661,
+          "civilians": 1630,
+          "traders": 0
+        },
+        "contracts": 8613,
+        "services": 207155,
+        "idleWorkerHours": 30935.7
+      }
+    ],
+    "timesMinutesFromStartExcludingInitial": {
+      "1": {
+        "n": 24,
+        "min": 3.5,
+        "median": 6,
+        "max": 8.5
+      },
+      "2": {
+        "n": 24,
+        "min": 58,
+        "median": 78.75,
+        "max": 318.5
+      },
+      "3": {
+        "n": 30,
+        "min": 76.5,
+        "median": 173,
+        "max": 669
+      },
+      "4": {
+        "n": 30,
+        "min": 177,
+        "median": 455.25,
+        "max": 1194
+      },
+      "5": {
+        "n": 28,
+        "min": 309.5,
+        "median": 648,
+        "max": 1414
+      }
+    },
+    "finalByProfile": {
+      "agricultural": {
+        "reachedFive": 4,
+        "foodDeficit": 0,
+        "contracts": 2401,
+        "services": 415,
+        "workforce": 1180,
+        "army": 18
+      },
+      "commercial": {
+        "reachedFive": 6,
+        "foodDeficit": 0,
+        "contracts": 2478,
+        "services": 356,
+        "workforce": 266,
+        "army": 18
+      },
+      "military": {
+        "reachedFive": 6,
+        "foodDeficit": 252.687,
+        "contracts": 1705,
+        "services": 205655,
+        "workforce": 347,
+        "army": 601
+      },
+      "industrial": {
+        "reachedFive": 6,
+        "foodDeficit": 0,
+        "contracts": 1052,
+        "services": 310,
+        "workforce": 210,
+        "army": 12
+      },
+      "balanced": {
+        "reachedFive": 6,
+        "foodDeficit": 0,
+        "contracts": 977,
+        "services": 419,
+        "workforce": 303,
+        "army": 12
+      }
+    },
+    "shortages": [
+      {
+        "seed": 34,
+        "mixedStart": true,
+        "profile": "military",
+        "amount": 252.687
+      }
+    ]
+  },
+  {
+    "version": "E39-independent-service-capacity",
+    "worlds": 6,
+    "numberOfRealmCheckpoints": 390,
+    "rounds": [
+      {
+        "hours": 1,
+        "conserved": true,
+        "stage": {
+          "0": 0,
+          "1": 21,
+          "2": 9,
+          "3": 0,
+          "4": 0,
+          "5": 0
+        },
+        "resources": {
+          "food": {
+            "stock": 14942.192,
+            "produced": 74340,
+            "consumed": 56531.1,
+            "unmet": 0
+          },
+          "wood": {
+            "stock": 5877.689,
+            "produced": 21800,
+            "consumed": 545.485,
+            "unmet": 0.512
+          },
+          "stone": {
+            "stock": 6381.154,
+            "produced": 9350,
+            "consumed": 6.492,
+            "unmet": 0
+          },
+          "gold": {
+            "stock": 1089.865,
+            "produced": 0,
+            "consumed": 0,
+            "unmet": 0
+          },
+          "iron": {
+            "stock": 360,
+            "produced": 0,
+            "consumed": 0,
+            "unmet": 0
+          }
+        },
+        "population": {
+          "workers": 319,
+          "military": 72,
+          "civilians": 195,
+          "traders": 0
+        },
+        "contracts": 66,
+        "services": 229,
+        "idleWorkerHours": 8.467
+      },
+      {
+        "hours": 5,
+        "conserved": true,
+        "stage": {
+          "0": 0,
+          "1": 2,
+          "2": 6,
+          "3": 12,
+          "4": 10,
+          "5": 0
+        },
+        "resources": {
+          "food": {
+            "stock": 65019.9,
+            "produced": 663644,
+            "consumed": 560791.6,
+            "unmet": 0
+          },
+          "wood": {
+            "stock": 11433.212,
+            "produced": 134580,
+            "consumed": 4766.04,
+            "unmet": 14.645
+          },
+          "stone": {
+            "stock": 15452.324,
+            "produced": 55200,
+            "consumed": 320.382,
+            "unmet": 0
+          },
+          "gold": {
+            "stock": 6081.185,
+            "produced": 0,
+            "consumed": 0,
+            "unmet": 0
+          },
+          "iron": {
+            "stock": 1040,
+            "produced": 0,
+            "consumed": 0,
+            "unmet": 0
+          }
+        },
+        "population": {
+          "workers": 712,
+          "military": 72,
+          "civilians": 784,
+          "traders": 0
+        },
+        "contracts": 672,
+        "services": 1641,
+        "idleWorkerHours": 251.225
+      },
+      {
+        "hours": 24,
+        "conserved": true,
+        "stage": {
+          "0": 0,
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 2,
+          "5": 28
+        },
+        "resources": {
+          "food": {
+            "stock": 124490.342,
+            "produced": 6501848,
+            "consumed": 6253967.067,
+            "unmet": 190.533
+          },
+          "wood": {
+            "stock": 4199.41,
+            "produced": 473150,
+            "consumed": 77833.112,
+            "unmet": 43.115
+          },
+          "stone": {
+            "stock": 12486.113,
+            "produced": 104160,
+            "consumed": 8066.02,
+            "unmet": 0
+          },
+          "gold": {
+            "stock": 30050.207,
+            "produced": 0,
+            "consumed": 0,
+            "unmet": 0
+          },
+          "iron": {
+            "stock": 1336.666,
+            "produced": 0,
+            "consumed": 8.334,
+            "unmet": 0
+          }
+        },
+        "population": {
+          "workers": 1481,
+          "military": 482,
+          "civilians": 1258,
+          "traders": 0
+        },
+        "contracts": 2717,
+        "services": 24474,
+        "idleWorkerHours": 5614.592
+      },
+      {
+        "hours": 100,
+        "conserved": true,
+        "stage": {
+          "0": 0,
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 2,
+          "5": 28
+        },
+        "resources": {
+          "food": {
+            "stock": 200712.85,
+            "produced": 43215240,
+            "consumed": 42842565.89,
+            "unmet": 1813.95
+          },
+          "wood": {
+            "stock": 4469.533,
+            "produced": 1405150,
+            "consumed": 796744.141,
+            "unmet": 292.412
+          },
+          "stone": {
+            "stock": 7024.758,
+            "produced": 138430,
+            "consumed": 44697.742,
+            "unmet": 0
+          },
+          "gold": {
+            "stock": 115773.355,
+            "produced": 0,
+            "consumed": 0,
+            "unmet": 0
+          },
+          "iron": {
+            "stock": 1322.452,
+            "produced": 0,
+            "consumed": 62.548,
+            "unmet": 0
+          }
+        },
+        "population": {
+          "workers": 2254,
+          "military": 633,
+          "civilians": 1672,
+          "traders": 0
+        },
+        "contracts": 9191,
+        "services": 301445,
+        "idleWorkerHours": 30204
+      }
+    ],
+    "timesMinutesFromStartExcludingInitial": {
+      "1": {
+        "n": 24,
+        "min": 3.5,
+        "median": 6,
+        "max": 8.5
+      },
+      "2": {
+        "n": 24,
+        "min": 58,
+        "median": 78.75,
+        "max": 318.5
+      },
+      "3": {
+        "n": 30,
+        "min": 76.5,
+        "median": 173,
+        "max": 567
+      },
+      "4": {
+        "n": 30,
+        "min": 177,
+        "median": 455.5,
+        "max": 1000.5
+      },
+      "5": {
+        "n": 28,
+        "min": 309.5,
+        "median": 645,
+        "max": 1261
+      }
+    },
+    "finalByProfile": {
+      "agricultural": {
+        "reachedFive": 4,
+        "foodDeficit": 0,
+        "contracts": 2224,
+        "services": 415,
+        "workforce": 1124,
+        "army": 18
+      },
+      "commercial": {
+        "reachedFive": 6,
+        "foodDeficit": 0,
+        "contracts": 2532,
+        "services": 6712,
+        "workforce": 264,
+        "army": 18
+      },
+      "military": {
+        "reachedFive": 6,
+        "foodDeficit": 1813.95,
+        "contracts": 1959,
+        "services": 245407,
+        "workforce": 343,
+        "army": 573
+      },
+      "industrial": {
+        "reachedFive": 6,
+        "foodDeficit": 0,
+        "contracts": 1053,
+        "services": 48471,
+        "workforce": 233,
+        "army": 12
+      },
+      "balanced": {
+        "reachedFive": 6,
+        "foodDeficit": 0,
+        "contracts": 1423,
+        "services": 440,
+        "workforce": 290,
+        "army": 12
+      }
+    },
+    "shortages": [
+      {
+        "seed": 17,
+        "mixedStart": false,
+        "profile": "military",
+        "amount": 260.267
+      },
+      {
+        "seed": 21,
+        "mixedStart": true,
+        "profile": "military",
+        "amount": 1363.15
+      },
+      {
+        "seed": 34,
+        "mixedStart": true,
+        "profile": "military",
+        "amount": 190.533
+      }
+    ]
+  },
+  {
+    "version": "E40-typed-training-tradehouse-guard",
+    "worlds": 6,
+    "numberOfRealmCheckpoints": 390,
+    "rounds": [
+      {
+        "hours": 1,
+        "conserved": true,
+        "stage": {
+          "0": 0,
+          "1": 22,
+          "2": 8,
+          "3": 0,
+          "4": 0,
+          "5": 0
+        },
+        "resources": {
+          "food": {
+            "stock": 14066.808,
+            "produced": 73718,
+            "consumed": 57163.4,
+            "unmet": 0
+          },
+          "wood": {
+            "stock": 5916.391,
+            "produced": 21460,
+            "consumed": 560.379,
+            "unmet": 0.619
+          },
+          "stone": {
+            "stock": 6065.68,
+            "produced": 9110,
+            "consumed": 7.211,
+            "unmet": 0
+          },
+          "gold": {
+            "stock": 894.145,
+            "produced": 0,
+            "consumed": 0,
+            "unmet": 0
+          },
+          "iron": {
+            "stock": 360,
+            "produced": 0,
+            "consumed": 0,
+            "unmet": 0
+          }
+        },
+        "population": {
+          "workers": 307,
+          "military": 72,
+          "civilians": 210,
+          "traders": 3
+        },
+        "contracts": 66,
+        "services": 235,
+        "idleWorkerHours": 8.4
+      },
+      {
+        "hours": 5,
+        "conserved": true,
+        "stage": {
+          "0": 0,
+          "1": 2,
+          "2": 5,
+          "3": 15,
+          "4": 8,
+          "5": 0
+        },
+        "resources": {
+          "food": {
+            "stock": 54575.012,
+            "produced": 666280,
+            "consumed": 573047.068,
+            "unmet": 5.112
+          },
+          "wood": {
+            "stock": 12597.916,
+            "produced": 136570,
+            "consumed": 4700.85,
+            "unmet": 24.646
+          },
+          "stone": {
+            "stock": 16368.57,
+            "produced": 55200,
+            "consumed": 314.14,
+            "unmet": 0
+          },
+          "gold": {
+            "stock": 8114.403,
+            "produced": 0,
+            "consumed": 0,
+            "unmet": 0
+          },
+          "iron": {
+            "stock": 1080,
+            "produced": 0,
+            "consumed": 0,
+            "unmet": 0
+          }
+        },
+        "population": {
+          "workers": 702,
+          "military": 81,
+          "civilians": 813,
+          "traders": 23
+        },
+        "contracts": 734,
+        "services": 1612,
+        "idleWorkerHours": 250.558
+      },
+      {
+        "hours": 24,
+        "conserved": true,
+        "stage": {
+          "0": 0,
+          "1": 0,
+          "2": 0,
+          "3": 1,
+          "4": 1,
+          "5": 28
+        },
+        "resources": {
+          "food": {
+            "stock": 135511.683,
+            "produced": 6849760,
+            "consumed": 6600598.447,
+            "unmet": 5.112
+          },
+          "wood": {
+            "stock": 5212.554,
+            "produced": 472350,
+            "consumed": 67038.079,
+            "unmet": 178.078
+          },
+          "stone": {
+            "stock": 13391.717,
+            "produced": 100930,
+            "consumed": 7707.442,
+            "unmet": 0
+          },
+          "gold": {
+            "stock": 35232.606,
+            "produced": 0,
+            "consumed": 0,
+            "unmet": 0
+          },
+          "iron": {
+            "stock": 1333.762,
+            "produced": 0,
+            "consumed": 1.238,
+            "unmet": 0
+          }
+        },
+        "population": {
+          "workers": 1523,
+          "military": 434,
+          "civilians": 1428,
+          "traders": 39
+        },
+        "contracts": 2872,
+        "services": 17699,
+        "idleWorkerHours": 5817.475
+      },
+      {
+        "hours": 100,
+        "conserved": true,
+        "stage": {
+          "0": 0,
+          "1": 0,
+          "2": 0,
+          "3": 1,
+          "4": 1,
+          "5": 28
+        },
+        "resources": {
+          "food": {
+            "stock": 282982.692,
+            "produced": 42443514,
+            "consumed": 42011294.92,
+            "unmet": 9008
+          },
+          "wood": {
+            "stock": 5110.046,
+            "produced": 1271730,
+            "consumed": 707703.512,
+            "unmet": 398.821
+          },
+          "stone": {
+            "stock": 4831.904,
+            "produced": 138230,
+            "consumed": 45875.596,
+            "unmet": 0
+          },
+          "gold": {
+            "stock": 91201.47,
+            "produced": 0,
+            "consumed": 0,
+            "unmet": 0
+          },
+          "iron": {
+            "stock": 1337.268,
+            "produced": 0,
+            "consumed": 62.732,
+            "unmet": 0
+          }
+        },
+        "population": {
+          "workers": 2138,
+          "military": 547,
+          "civilians": 1573,
+          "traders": 41
+        },
+        "contracts": 8892,
+        "services": 248630,
+        "idleWorkerHours": 33451.475
+      }
+    ],
+    "timesMinutesFromStartExcludingInitial": {
+      "1": {
+        "n": 24,
+        "min": 3.5,
+        "median": 6,
+        "max": 8.5
+      },
+      "2": {
+        "n": 24,
+        "min": 58,
+        "median": 78.75,
+        "max": 319.5
+      },
+      "3": {
+        "n": 30,
+        "min": 80.5,
+        "median": 171.25,
+        "max": 832
+      },
+      "4": {
+        "n": 29,
+        "min": 171.5,
+        "median": 415.5,
+        "max": 1061
+      },
+      "5": {
+        "n": 28,
+        "min": 357,
+        "median": 632,
+        "max": 1294.5
+      }
+    },
+    "finalByProfile": {
+      "agricultural": {
+        "reachedFive": 5,
+        "foodDeficit": 0,
+        "contracts": 2401,
+        "services": 382,
+        "workforce": 980,
+        "army": 18
+      },
+      "commercial": {
+        "reachedFive": 6,
+        "foodDeficit": 0,
+        "contracts": 2159,
+        "services": 333,
+        "workforce": 269,
+        "army": 18
+      },
+      "military": {
+        "reachedFive": 5,
+        "foodDeficit": 9008,
+        "contracts": 2297,
+        "services": 246331,
+        "workforce": 269,
+        "army": 487
+      },
+      "industrial": {
+        "reachedFive": 6,
+        "foodDeficit": 0,
+        "contracts": 1058,
+        "services": 1087,
+        "workforce": 250,
+        "army": 12
+      },
+      "balanced": {
+        "reachedFive": 6,
+        "foodDeficit": 0,
+        "contracts": 977,
+        "services": 497,
+        "workforce": 370,
+        "army": 12
+      }
+    },
+    "shortages": [
+      {
+        "seed": 17,
+        "mixedStart": true,
+        "profile": "military",
+        "amount": 7758.8
+      },
+      {
+        "seed": 21,
+        "mixedStart": true,
+        "profile": "military",
+        "amount": 407.2
+      },
+      {
+        "seed": 21,
+        "mixedStart": false,
+        "profile": "military",
+        "amount": 842
+      }
+    ]
+  },
+  {
+    "version": "E41-observed-military-provision",
+    "worlds": 6,
+    "numberOfRealmCheckpoints": 390,
+    "rounds": [
+      {
+        "hours": 1,
+        "conserved": true,
+        "stage": {
+          "0": 0,
+          "1": 22,
+          "2": 8,
+          "3": 0,
+          "4": 0,
+          "5": 0
+        },
+        "resources": {
+          "food": {
+            "stock": 14066.808,
+            "produced": 73718,
+            "consumed": 57163.4,
+            "unmet": 0
+          },
+          "wood": {
+            "stock": 5916.391,
+            "produced": 21460,
+            "consumed": 560.379,
+            "unmet": 0.619
+          },
+          "stone": {
+            "stock": 6065.68,
+            "produced": 9110,
+            "consumed": 7.211,
+            "unmet": 0
+          },
+          "gold": {
+            "stock": 894.145,
+            "produced": 0,
+            "consumed": 0,
+            "unmet": 0
+          },
+          "iron": {
+            "stock": 360,
+            "produced": 0,
+            "consumed": 0,
+            "unmet": 0
+          }
+        },
+        "population": {
+          "workers": 307,
+          "military": 72,
+          "civilians": 210,
+          "traders": 3
+        },
+        "contracts": 66,
+        "services": 235,
+        "idleWorkerHours": 8.4
+      },
+      {
+        "hours": 5,
+        "conserved": true,
+        "stage": {
+          "0": 0,
+          "1": 1,
+          "2": 6,
+          "3": 15,
+          "4": 8,
+          "5": 0
+        },
+        "resources": {
+          "food": {
+            "stock": 55242.671,
+            "produced": 667052,
+            "consumed": 573007.18,
+            "unmet": 25.2
+          },
+          "wood": {
+            "stock": 12559.729,
+            "produced": 136550,
+            "consumed": 4702.103,
+            "unmet": 24.066
+          },
+          "stone": {
+            "stock": 16413.553,
+            "produced": 55160,
+            "consumed": 313.071,
+            "unmet": 0
+          },
+          "gold": {
+            "stock": 8117.403,
+            "produced": 0,
+            "consumed": 0,
+            "unmet": 0
+          },
+          "iron": {
+            "stock": 1080,
+            "produced": 0,
+            "consumed": 0,
+            "unmet": 0
+          }
+        },
+        "population": {
+          "workers": 704,
+          "military": 81,
+          "civilians": 811,
+          "traders": 23
+        },
+        "contracts": 734,
+        "services": 1612,
+        "idleWorkerHours": 250.558
+      },
+      {
+        "hours": 24,
+        "conserved": true,
+        "stage": {
+          "0": 0,
+          "1": 0,
+          "2": 0,
+          "3": 1,
+          "4": 1,
+          "5": 28
+        },
+        "resources": {
+          "food": {
+            "stock": 130114.558,
+            "produced": 6883068,
+            "consumed": 6637788.23,
+            "unmet": 122.95
+          },
+          "wood": {
+            "stock": 5572.214,
+            "produced": 479180,
+            "consumed": 67328.234,
+            "unmet": 171.679
+          },
+          "stone": {
+            "stock": 14413.679,
+            "produced": 101240,
+            "consumed": 7703.499,
+            "unmet": 0
+          },
+          "gold": {
+            "stock": 33688.65,
+            "produced": 0,
+            "consumed": 0,
+            "unmet": 0
+          },
+          "iron": {
+            "stock": 1333.778,
+            "produced": 0,
+            "consumed": 1.222,
+            "unmet": 0
+          }
+        },
+        "population": {
+          "workers": 1543,
+          "military": 444,
+          "civilians": 1429,
+          "traders": 39
+        },
+        "contracts": 2773,
+        "services": 17787,
+        "idleWorkerHours": 5870.867
+      },
+      {
+        "hours": 100,
+        "conserved": true,
+        "stage": {
+          "0": 0,
+          "1": 0,
+          "2": 0,
+          "3": 1,
+          "4": 1,
+          "5": 28
+        },
+        "resources": {
+          "food": {
+            "stock": 254294.154,
+            "produced": 43643666,
+            "consumed": 43234004.879,
+            "unmet": 2324.321
+          },
+          "wood": {
+            "stock": 5420.517,
+            "produced": 1354580,
+            "consumed": 760405.437,
+            "unmet": 643.043
+          },
+          "stone": {
+            "stock": 5181.048,
+            "produced": 148290,
+            "consumed": 48778.952,
+            "unmet": 0
+          },
+          "gold": {
+            "stock": 98395.398,
+            "produced": 0,
+            "consumed": 0,
+            "unmet": 0
+          },
+          "iron": {
+            "stock": 1323.994,
+            "produced": 0,
+            "consumed": 236.006,
+            "unmet": 0
+          }
+        },
+        "population": {
+          "workers": 2266,
+          "military": 555,
+          "civilians": 1633,
+          "traders": 39
+        },
+        "contracts": 9643,
+        "services": 277907,
+        "idleWorkerHours": 33194.467
+      }
+    ],
+    "timesMinutesFromStartExcludingInitial": {
+      "1": {
+        "n": 24,
+        "min": 3.5,
+        "median": 6,
+        "max": 8.5
+      },
+      "2": {
+        "n": 24,
+        "min": 58,
+        "median": 78.75,
+        "max": 316.5
+      },
+      "3": {
+        "n": 30,
+        "min": 80.5,
+        "median": 171.25,
+        "max": 832.5
+      },
+      "4": {
+        "n": 29,
+        "min": 171.5,
+        "median": 415.5,
+        "max": 1061
+      },
+      "5": {
+        "n": 28,
+        "min": 357,
+        "median": 629.5,
+        "max": 1295.5
+      }
+    },
+    "finalByProfile": {
+      "agricultural": {
+        "reachedFive": 5,
+        "foodDeficit": 0,
+        "contracts": 2318,
+        "services": 382,
+        "workforce": 1099,
+        "army": 18
+      },
+      "commercial": {
+        "reachedFive": 6,
+        "foodDeficit": 0,
+        "contracts": 2779,
+        "services": 333,
+        "workforce": 265,
+        "army": 18
+      },
+      "military": {
+        "reachedFive": 5,
+        "foodDeficit": 2324.321,
+        "contracts": 1996,
+        "services": 275613,
+        "workforce": 280,
+        "army": 495
+      },
+      "industrial": {
+        "reachedFive": 6,
+        "foodDeficit": 0,
+        "contracts": 1352,
+        "services": 1087,
+        "workforce": 255,
+        "army": 12
+      },
+      "balanced": {
+        "reachedFive": 6,
+        "foodDeficit": 0,
+        "contracts": 1198,
+        "services": 492,
+        "workforce": 367,
+        "army": 12
+      }
+    },
+    "shortages": [
+      {
+        "seed": 17,
+        "mixedStart": true,
+        "profile": "military",
+        "amount": 498.4
+      },
+      {
+        "seed": 17,
+        "mixedStart": false,
+        "profile": "military",
+        "amount": 171.671
+      },
+      {
+        "seed": 21,
+        "mixedStart": true,
+        "profile": "military",
+        "amount": 248.8
+      },
+      {
+        "seed": 21,
+        "mixedStart": false,
+        "profile": "military",
+        "amount": 1405.45
+      }
+    ]
+  }
+]

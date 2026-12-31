@@ -384,3 +384,17 @@ jobs:
           node lab/e40-summary.cjs /tmp/flow-e40.json > /tmp/e40-summary.json
           cmp /tmp/e40-summary.json results/E40-professions-summary.json
           echo "E40 reproducible; typed professions functional, balance not accepted"
+  observed-provision:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Reproduce observation-based provisioning
+        run: |
+          node lab/flow.cjs 100 17,21,34 E41 > /tmp/flow-e41.json
+          node lab/e41-summary.cjs /tmp/flow-e41.json > /tmp/e41-summary.json
+          cmp /tmp/e41-summary.json results/E41-observed-provision-summary.json
+          echo "E41 reproducible; observed provisioning option reduces deficit without army cap"
