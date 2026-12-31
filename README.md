@@ -95,3 +95,5 @@ Run `node lab/flow.cjs 100 17,21,34 E24`. Same materials, actual labour and comp
 - E39: independently upgrade funded bakery, shop, inn and barracks capacity after physical work; [Arabic report](docs/E39-SERVICE-TIERS-AR.md). More services and trade, worse military provisioning; not accepted as final balance.
 - E40: distinguish traders, swordsmen, archers and guards by physical training costs and capacities. [Arabic report](docs/E40-PROFESSIONS-AR.md). Functional proof; provisioning regression rejected.
 - E41: optional ruler decision based on its observed food stock trajectory, including queued training; [Arabic report](docs/E41-OBSERVED-PROVISION-AR.md) and [candidate comparison](results/E41-candidate-review.json). Lower provisioning deficit, not an enforced recruitment cap.
+- E42: actual worker pay from treasury for assigned work and paid cargo; household purchasing power, no minted currency. [Arabic report](docs/E42-WORKER-PAYROLL-AR.md); candidate pending held-out maps.
+  [E42 held-out assessment](docs/E42-HOLDOUT-AR.md): verifies broader household demand but one military allocation failure still needs investigation.

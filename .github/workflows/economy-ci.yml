@@ -398,3 +398,23 @@ jobs:
           node lab/e41-summary.cjs /tmp/flow-e41.json > /tmp/e41-summary.json
           cmp /tmp/e41-summary.json results/E41-observed-provision-summary.json
           echo "E41 reproducible; observed provisioning option reduces deficit without army cap"
+  worker-payroll:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Reproduce E42 worker pay sensitivity
+        run: |
+          node lab/flow.cjs 100 17,21,34 E42 > /tmp/flow-e42.json
+          node lab/e42-summary.cjs /tmp/flow-e42.json > /tmp/e42-summary.json
+          cmp /tmp/e42-summary.json results/E42-worker-payroll-summary.json
+          echo "E42 reproducible; household income uses existing gold"
+      - name: Reproduce E42 held-out comparison
+        run: |
+          node lab/flow.cjs 100 7,51,89 E42 > /tmp/flow-e42holdout.json
+          node lab/e42-summary.cjs /tmp/e42holdout.json > /tmp/e42holdout-summary.json
+          cmp /tmp/e42holdout-summary.json results/E42-holdout-summary.json
+          echo "E42 holdout reproducible; disclosed isolated food deficit"
