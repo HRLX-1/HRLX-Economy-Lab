@@ -9,4 +9,6 @@ function materialPlan(x){
  return {construction,unprepared,operating,rawRequired,gap,workers:gap>1e-8?Math.min(x.capacity,Math.ceil(gap/x.carry)):0};
 }
 function fundedPublishedQuantity(publicBids,self){return publicBids.filter(b=>b.realm!==self).reduce((n,b)=>n+Math.min(Math.max(0,b.amount),Math.max(0,b.funded)),0);}
-module.exports={materialPlan,fundedPublishedQuantity};
+// Shared market reserve: keep actual local obligations, not an export opportunity treated as domestic consumption.
+function marketMaterialTarget(plan,reserve=100){return Math.max(reserve,(plan?.unprepared||0)+(plan?.operating||0));}
+module.exports={materialPlan,fundedPublishedQuantity,marketMaterialTarget};

@@ -88,3 +88,4 @@ Run `node lab/flow.cjs 100 17,21,34 E24`. Same materials, actual labour and comp
 - E32: B83 natural node stock vs proposed 30-minute wood and 4-hour stone renewal; finite resource conservation, travel-based discovery, both economic probes. [Arabic report](docs/E32-NATURAL-STOCK-AR.md).
 - E33: optional demand-aware raw-material assignment rather than continuous surplus collection; no resource cap. [Arabic report](docs/E33-DEMAND-DISPATCH-AR.md). Trade value and industrial eligibility still require audit.
 - E34: nearby mill as an independent constructed and maintained asset; compare harvest speed versus harvest yield without automatic food. [Arabic report](docs/E34-MILL-AR.md). [E33 trade audit](docs/E33-TRADE-AUDIT-AR.md).
+- E35: align public market reserve with active material obligations and goods in transit. [Arabic report](docs/E35-MARKET-RESERVE-AR.md). Rejected due food deficit despite increased contracts.

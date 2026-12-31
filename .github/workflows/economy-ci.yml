@@ -294,3 +294,17 @@ jobs:
           node lab/e34-summary.cjs /tmp/flow-e34.json > /tmp/e34-summary.json
           cmp /tmp/e34-summary.json results/E34-yield-mill-summary.json
           echo "E34 reproducible; nonstacking nearby mill service and actual harvest verified"
+  market-reserve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Reproduce E35 aligned market reserve sensitivity
+        run: |
+          node lab/flow.cjs 100 17,21,34 E35 > /tmp/flow-e35.json
+          node lab/e33-summary.cjs /tmp/flow-e35.json > /tmp/e35-summary.json
+          cmp /tmp/e35-summary.json results/E35-market-summary.json
+          echo "E35 reproducible; market-reserve policy rejected for severe food deficit"
