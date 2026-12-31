@@ -35,3 +35,6 @@ Run `node lab/flow.cjs 100 17,21,34 E09`. Same cost as E08; building materials a
 
 ### E10 — carried trade contracts (candidate, not accepted)
 Run `node lab/flow.cjs 100 17,21,34 E10`. Goods and gold are escrowed, actual workers deliver loads, and payment settles per delivery. 950 completed contracts; trade stopped after 24h as the model became self-sufficient. See `docs/E10-TRADE-AR.md`.
+
+### E11 — operating trade eligibility (candidate)
+Run `node lab/flow.cjs 100 17,21,34 E11`. A single productive market can qualify if delivered trade throughput and other conditions are met; an idle market count cannot. Seven realms qualified for the commercial route at level 5 (zero in E10). Trade still ceased after 24h. See `docs/E11-READINESS-AR.md`.

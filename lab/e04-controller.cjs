@@ -5,7 +5,7 @@ const definitions=require('./infrastructure-parameters.json');
 const rules=require('./readiness-parameters.json');
 const config=require('./e04-parameters.json');
 const sum=(xs,f)=>xs.reduce((n,x)=>n+f(x),0);
-function createE04(realms){
+function createE04(realms,{readinessRules=rules}={}){
  const infra=new Infrastructure(definitions),history=new Map(),capacityCache=new Map();
  for(const r of realms){
   history.set(r.id,[]);
@@ -40,7 +40,7 @@ function createE04(realms){
    workersActive:sum(Object.values(r.workerJobs),n=>n),upgradedAssets:capacities(r).upgradedAssets,
    serviceVisitsPerHour:rate('service'),militarySupplied:rate('food')>=rate('demand')?r.military:0};
  }
- function qualify(r,t){if(r.stage>=5||!r.buildings.camp||history.get(r.id).length<2)return null;return readiness(r.stage+1,metrics(r,t),rules);}
+ function qualify(r,t){if(r.stage>=5||!r.buildings.camp||history.get(r.id).length<2)return null;return readiness(r.stage+1,metrics(r,t),readinessRules);}
  function completed(r,type){if(definitions[type]){infra.add(type,r.id);invalidate(r);}}
  return {infra,assets,slots,sample,metrics,qualify,completed,upgradeWork};
 }

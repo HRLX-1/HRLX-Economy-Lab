@@ -1,0 +1,190 @@
+{
+ "version": "E11-commercial-operational-readiness",
+ "units": "capacities in completed assets, verified rates in resource units per real simulation hour; no elapsed-time target in eligibility",
+ "levels": {
+  "1": {
+   "name": "تأسيس",
+   "routes": [
+    {
+     "id": "foundation",
+     "requirements": {
+      "founded": 1,
+      "safeFoodMargin": 0
+     }
+    }
+   ]
+  },
+  "2": {
+   "name": "مستوطنة",
+   "routes": [
+    {
+     "id": "agriculture",
+     "requirements": {
+      "foodWorkSlots": 4,
+      "foodDeliveredPerHour": 200,
+      "safeFoodMargin": 0
+     }
+    },
+    {
+     "id": "commerce",
+     "requirements": {
+      "marketSlots": 1,
+      "tradeDeliveredPerHour": 50,
+      "safeFoodMargin": 0
+     }
+    },
+    {
+     "id": "civil",
+     "requirements": {
+      "housingSlots": 10,
+      "workersActive": 5,
+      "foodDeliveredPerHour": 120,
+      "safeFoodMargin": 0
+     }
+    }
+   ]
+  },
+  "3": {
+   "name": "بلدة",
+   "routes": [
+    {
+     "id": "agriculture",
+     "requirements": {
+      "foodWorkSlots": 10,
+      "foodDeliveredPerHour": 600,
+      "upgradedAssets": 2,
+      "safeFoodMargin": 0
+     }
+    },
+    {
+     "id": "commerce",
+     "requirements": {
+      "marketSlots": 1,
+      "tradeDeliveredPerHour": 120,
+      "upgradedAssets": 2,
+      "safeFoodMargin": 0
+     }
+    },
+    {
+     "id": "industry",
+     "requirements": {
+      "materialDeliveredPerHour": 500,
+      "depotSlots": 3,
+      "upgradedAssets": 2,
+      "safeFoodMargin": 0
+     }
+    },
+    {
+     "id": "civil",
+     "requirements": {
+      "civilHousingSlots": 25,
+      "serviceVisitsPerHour": 12,
+      "upgradedAssets": 2,
+      "safeFoodMargin": 0
+     }
+    }
+   ]
+  },
+  "4": {
+   "name": "إقليم",
+   "routes": [
+    {
+     "id": "agriculture",
+     "requirements": {
+      "foodWorkSlots": 20,
+      "foodDeliveredPerHour": 1200,
+      "upgradedAssets": 4,
+      "safeFoodMargin": 0
+     }
+    },
+    {
+     "id": "commerce",
+     "requirements": {
+      "marketSlots": 1,
+      "tradeDeliveredPerHour": 250,
+      "upgradedAssets": 4,
+      "safeFoodMargin": 0
+     }
+    },
+    {
+     "id": "industry",
+     "requirements": {
+      "materialDeliveredPerHour": 1000,
+      "depotSlots": 6,
+      "upgradedAssets": 4,
+      "safeFoodMargin": 0
+     }
+    },
+    {
+     "id": "civil",
+     "requirements": {
+      "civilHousingSlots": 50,
+      "serviceVisitsPerHour": 30,
+      "upgradedAssets": 4,
+      "safeFoodMargin": 0
+     }
+    },
+    {
+     "id": "military",
+     "requirements": {
+      "militarySupplied": 12,
+      "depotSlots": 3,
+      "upgradedAssets": 4,
+      "safeFoodMargin": 0
+     }
+    }
+   ]
+  },
+  "5": {
+   "name": "مملكة",
+   "routes": [
+    {
+     "id": "agriculture",
+     "requirements": {
+      "foodWorkSlots": 36,
+      "foodDeliveredPerHour": 2000,
+      "upgradedAssets": 7,
+      "safeFoodMargin": 0
+     }
+    },
+    {
+     "id": "commerce",
+     "requirements": {
+      "marketSlots": 1,
+      "tradeDeliveredPerHour": 450,
+      "upgradedAssets": 7,
+      "safeFoodMargin": 0
+     }
+    },
+    {
+     "id": "industry",
+     "requirements": {
+      "materialDeliveredPerHour": 1700,
+      "depotSlots": 10,
+      "upgradedAssets": 7,
+      "safeFoodMargin": 0
+     }
+    },
+    {
+     "id": "civil",
+     "requirements": {
+      "civilHousingSlots": 90,
+      "serviceVisitsPerHour": 60,
+      "upgradedAssets": 7,
+      "safeFoodMargin": 0
+     }
+    },
+    {
+     "id": "military",
+     "requirements": {
+      "militarySupplied": 25,
+      "depotSlots": 6,
+      "upgradedAssets": 7,
+      "safeFoodMargin": 0
+     }
+    }
+   ]
+  }
+ },
+ "notes": "Commercial route uses one operating market and physically delivered trade rate, not arbitrary duplicate market slots. All other thresholds preserved to isolate causality. No guaranteed commercial or other path."
+}

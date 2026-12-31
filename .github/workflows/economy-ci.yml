@@ -80,3 +80,9 @@ jobs:
           node lab/e10-summary.cjs /tmp/flow-e10.json > /tmp/e10-summary.json
           cmp /tmp/e10-summary.json results/E10-trade-summary.json
           echo "E10 reproducible; physical trade and escrow validated; long-run demand and commerce eligibility rejected"
+      - name: Reproduce E11 operational commercial eligibility
+        run: |
+          node lab/flow.cjs 100 17,21,34 E11 > /tmp/flow-e11.json
+          node lab/e10-summary.cjs /tmp/flow-e11.json > /tmp/e11-summary.json
+          cmp /tmp/e11-summary.json results/E11-readiness-summary.json
+          echo "E11 reproducible; commercial path restored with real deliveries; long-run economy rejected"
