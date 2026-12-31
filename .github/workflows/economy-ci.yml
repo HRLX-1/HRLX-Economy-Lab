@@ -204,3 +204,9 @@ jobs:
           node lab/e24-summary.cjs /tmp/flow-e24.json > /tmp/e24-summary.json
           cmp /tmp/e24-summary.json results/E24-yard-summary.json
           echo "E24 reproducible; preparation service is physical; over-farming policy deadlock exposed"
+      - name: Reproduce E25 demand-aware sowing and allocation
+        run: |
+          node lab/flow.cjs 100 17,21,34 E25 > /tmp/flow-e25.json
+          node lab/e24-summary.cjs /tmp/flow-e25.json > /tmp/e25-summary.json
+          cmp /tmp/e25-summary.json results/E25-allocation-summary.json
+          echo "E25 reproducible; surplus-food allocation stall resolved; industrial dominance rejected"
