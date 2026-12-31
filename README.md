@@ -62,3 +62,6 @@ Run `node lab/e18-matrix.cjs E17` for the matched control and `node lab/e18-matr
 
 ### E19 — full state snapshot and real restore (candidate)
 Use `node lab/e19-save-check.cjs save /tmp/e19-24h.json.gz`, then `resume /tmp/e19-24h.json.gz`, and `control` in separate processes. Both final world-state and checkpoint hashes matched after 100h. Save includes full ledger, active projects, contracts, crops, trainees, debts, and historical state. See `docs/E19-SAVE-AR.md`.
+
+### E20 — physical depot relay, with an exposed policy deadlock (rejected)
+Run `node lab/flow.cjs 100 17,21,34 E20`. 714,990 units relayed with real carrier work; relay state survives save/reload. One realm's urgent farm upgrade was paused by an older policy, exposing a severe food deficit. See `docs/E20-DEPOT-AR.md`; this is not the approved candidate.

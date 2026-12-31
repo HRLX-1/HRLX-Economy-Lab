@@ -17,6 +17,7 @@ const {MaintenanceBook}=require('./maintenance.cjs'),maintenanceRules=require('.
 const {postStageOpportunities}=require('./post-stage-investment.cjs');
 const {activeAccessEvent,applyAccess}=require('./access-shock.cjs'),shockRules=require('./access-shock-parameters.json');
 const {pack,unpack,digest,own,hydrate}=require('./snapshot.cjs');
+const {DepotRelay,carrierPlan}=require('./depot-relay.cjs'),depotRules=require('./depot-relay-parameters.json');
 const R=['food','wood','stone','gold','iron'];
 const TYPES=['agricultural','commercial','military','industrial','balanced'];
 const pref={agricultural:[1.5,1,.8,1.0,.7],commercial:[1,.9,.8,1.4,1.4],military:[1.1,1,1.1,.8,1.5],industrial:[.9,1.2,1.5,.9,1.3],balanced:[1,1,1,1,1]};
@@ -46,14 +47,16 @@ function run(seed,maxHours=100,{mixedStart=true,policyMode='E02',traceFood=false
  // Both treasury and household/market accounts in one journal.
  for(const [id,v] of Object.entries(start))if(id.startsWith('household:')||id==='exchange'){for(const [k,n] of Object.entries(v))if(n){e.ledger.account(id)[k]=n;e.ledger.open[k]=(e.ledger.open[k]||0)+n;}}
  const l=e.ledger,checkpoints=[],mstat={};let simTime=0;const foodEvents=[];
- const nineteen=policyMode==='E19',eighteen=policyMode==='E18'||nineteen,seventeen=policyMode==='E17'||eighteen,sixteen=policyMode==='E16'||seventeen,fifteen=policyMode==='E15'||sixteen,fourteen=['E14','E14a','E15','E16','E17','E18','E19'].includes(policyMode),thirteen=policyMode==='E13'||fourteen,twelve=policyMode==='E12'||thirteen,eleven=policyMode==='E11'||twelve;
- const four=['E04','E05','E06','E06a','E07','E08','E09','E10','E11','E12','E13','E14','E14a','E15','E16','E17','E18','E19'].includes(policyMode)?createE04(realms,eleven?{readinessRules:require('./readiness-parameters-e11.json')}:{ }):null;
- const ten=policyMode==='E10'||eleven,nine=policyMode==='E09'||ten,eight=policyMode==='E08'||nine,seven=policyMode==='E07'||eight,six=['E06','E06a','E07','E08','E09','E10','E11','E12','E13','E14','E14a','E15','E16','E17','E18','E19'].includes(policyMode),five=policyMode==='E05'||six;const wageBooks=six?new Map(realms.map(r=>[r.id,new Obligations(l,r.id)])):null;const pops=five?new Map(realms.map(r=>[r.id,new Population(r,populationRules)])):null;
+ const twenty=policyMode==='E20',nineteen=policyMode==='E19'||twenty,eighteen=policyMode==='E18'||nineteen,seventeen=policyMode==='E17'||eighteen,sixteen=policyMode==='E16'||seventeen,fifteen=policyMode==='E15'||sixteen,fourteen=['E14','E14a','E15','E16','E17','E18','E19','E20'].includes(policyMode),thirteen=policyMode==='E13'||fourteen,twelve=policyMode==='E12'||thirteen,eleven=policyMode==='E11'||twelve;
+ const four=['E04','E05','E06','E06a','E07','E08','E09','E10','E11','E12','E13','E14','E14a','E15','E16','E17','E18','E19','E20'].includes(policyMode)?createE04(realms,eleven?{readinessRules:require('./readiness-parameters-e11.json')}:{ }):null;
+ const ten=policyMode==='E10'||eleven,nine=policyMode==='E09'||ten,eight=policyMode==='E08'||nine,seven=policyMode==='E07'||eight,six=['E06','E06a','E07','E08','E09','E10','E11','E12','E13','E14','E14a','E15','E16','E17','E18','E19','E20'].includes(policyMode),five=policyMode==='E05'||six;const wageBooks=six?new Map(realms.map(r=>[r.id,new Obligations(l,r.id)])):null;const pops=five?new Map(realms.map(r=>[r.id,new Population(r,populationRules)])):null;
  const bakeries=seven?new Map(realms.map(r=>[r.id,[]])):null;
  if(seven)for(const r of realms){r.civilFoodDemand=0;r.preparedCivilFood=0;r.rawCivilFood=0;r.unmetCivilFood=0;r.bakeryWages=0;}
  if(five)for(const r of realms)r.demographics={startPopulation:pops.get(r.id).total(),militaryWagesDue:0,militaryWagesPaid:0,militaryRepairDue:0,militaryRepairPaid:0};
  const upkeepBooks=sixteen?new Map(realms.map(r=>[r.id,new MaintenanceBook(l,r.id,maintenanceRules,Math.max(5,(r.dist.wood+r.dist.stone)/2))])):null;
  if(sixteen)for(const r of realms){const b=upkeepBooks.get(r.id);for(const [type,n] of Object.entries(r.buildings))for(let i=0;i<n;i++)b.register(type,p.buildings[type].cost);if(r.stage>=2)b.register('camp',e04config.seatUpgrade[2]);}
+ const relays=twenty?new Map():null;
+ function relayFor(r){if(!twenty||!r.buildings.depot)return null;let d=relays.get(r.id);if(!d){d=new DepotRelay(l,r.id,r.id+':depot',Math.min(r.dist.wood,r.dist.stone)*depotRules.depotFractionOfNearestRoute,depotRules);relays.set(r.id,d);}return d;}
  const farmSlots=r=>four?four.slots(r,'farm'):r.buildings.farm*buildingCapacity(mparams,'farm',r.levels.farm,Math.max(1,r.stage));
  const natural=twelve?new Map():null;
  if(twelve)for(const [i,r] of realms.entries()){const x=scenarioSites(seed,i,r.dist,siteRules);r.terrain=x.terrain;r.resourceSites=x.sites;r.naturalSlots=Object.fromEntries(['food','wood','stone'].map(k=>[k,x.sites.filter(s=>s.resource===k).reduce((n,s)=>n+s.slots,0)]));natural.set(r.id,new ResourceSites(x.sites));}
@@ -203,23 +206,28 @@ function run(seed,maxHours=100,{mixedStart=true,policyMode='E02',traceFood=false
    const carrierBefore=sixteen?r.tradeFlow.carrierWorkerSeconds:0;if(ten)carryTrades(r,merchants);
    let maintenanceWorkers=0;
    if(sixteen&&available>0){const book=upkeepBooks.get(r.id);if(book.fundedWork()>=dt*maintenanceRules.workFraction){maintenanceWorkers=1;available--;const paid=book.repair(1,dt);for(const [k,n] of Object.entries(paid))r.consumed[k]+=n;}}
+   let relayCarriers=0,relayGather=false;const relay=relayFor(r);
+   if(relay&&available>0){const n=Math.min(available,cap.wood+cap.stone),w=Math.min(cap.wood,Math.ceil(n/2)),st=Math.min(cap.stone,n-w),count=w+st;if(count>0){const net=natural.get(r.id),q=k=>({...resourceDelivery(r,k),distanceFactor:1}),short=k=>({...q(k),dropDistance:relay.distance});
+      const direct=(net.forecast('wood',w,q('wood'))+net.forecast('stone',st,q('stone')))/count,local=(net.forecast('wood',w,short('wood'))+net.forecast('stone',st,short('stone')))/count;
+      const plan=carrierPlan({workers:count,slots:four.slots(r,'depot'),directRate:direct,shortRate:local,cartRate:relay.ratePerCarrier(),pending:relay.inventory('wood')+relay.inventory('stone')});relayCarriers=plan.carriers;relayGather=relayCarriers>0&&!plan.pendingDelivery;available-=relayCarriers;}}
    for(let i=0;i<available;i++){
      const cand=workforceKeys.filter(k=>assigned[k]<cap[k]).sort((a,b)=>(w[workforceKeys.indexOf(b)]*(1+Math.max(0,targets[b]-stock(r,b))/targets[b])/(1+assigned[b]))-(w[workforceKeys.indexOf(a)]*(1+Math.max(0,targets[a]-stock(r,a))/targets[a])/(1+assigned[a])));
      if(cand.length)assigned[cand[0]]++;
    }
-   r.workerJobs={...assigned,carriers:Object.keys(mineJobs).length,construction:four?construction:r.project?2:0,...(four?{merchants}:{}),...(five?{instructors}:{}),...(seven?{serviceCarriers}:{}),...(sixteen?{maintenanceWorkers}:{})};
+   r.workerJobs={...assigned,carriers:Object.keys(mineJobs).length,construction:four?construction:r.project?2:0,...(four?{merchants}:{}),...(five?{instructors}:{}),...(seven?{serviceCarriers}:{}),...(sixteen?{maintenanceWorkers}:{}),...(twenty?{relayCarriers}:{})};
    for(const k of workforceKeys){
      if(twelve){if(thirteen&&k==='food'){const additional=assigned.food-forageAssigned-farmAssigned,extraForage=Math.min(additional,Math.max(0,r.naturalSlots.food-forageAssigned));forageAssigned+=extraForage;farmAssigned+=additional-extraForage;
        const z=natural.get(r.id).gather('food',forageAssigned,dt,resourceDelivery(r,'food'));if(z.delivered){l.add(r.id,'food',z.delivered,'delivered forage');r.produced.food+=z.delivered;}
        let left=farmAssigned;if(seventeen)r.lastFarmStaff=farmAssigned;
        for(const crop of cropFarms.get(r.id).values()){crop.distance=r.dist.food*(r.buildings.depot?.65:1);const n=Math.min(left,crop.plots.length),seedBefore=crop.seedUsed;left-=n;r.produced.food+=crop.step(n,dt);r.consumed.food+=crop.seedUsed-seedBefore;}
-     }else{const z=natural.get(r.id).gather(k,assigned[k],dt,resourceDelivery(r,k),k==='food'?farmExtras(r):[]);if(z.delivered){l.add(r.id,k,z.delivered,'delivered geographic production');r.produced[k]+=z.delivered;}}continue;}
+     }else{const q=twenty&&k!=='food'?{...resourceDelivery(r,k),distanceFactor:1,...(relayGather?{dropDistance:relay.distance,routeId:'relay'}:{routeId:'direct'})}:resourceDelivery(r,k);const z=natural.get(r.id).gather(k,assigned[k],dt,q,k==='food'?farmExtras(r):[]);if(z.delivered){if(twenty&&k!=='food'&&relayGather)relay.receiveGathered(k,z.delivered);else{l.add(r.id,k,z.delivered,'delivered geographic production');r.produced[k]+=z.delivered;}}}continue;}
      const distance=r.dist[k]*(r.buildings.depot?.65:1);
      const eff=k==='food'&&r.buildings.farm?mparams.building.farm.effByLevel[r.levels.farm-1]:1;
      const cycle=p.carry/(p.production[k]*eff)+2*distance/p.speed;
      r.progress[k]+=assigned[k]*dt*p.workFraction/cycle;
      const lots=Math.floor(r.progress[k]);if(lots){r.progress[k]-=lots;const amount=lots*p.carry;l.add(r.id,k,amount,'delivered production');r.produced[k]+=amount;}
    }
+   if(relay&&relayCarriers){const received=relay.haul(relayCarriers,dt,four.slots(r,'depot'));for(const [k,n] of Object.entries(received))r.produced[k]+=n;}
    for(const [k,n] of Object.entries(mineJobs)){
     const id=r.id+':'+k,st=mstat[id];r.mined[k]+=e.extract(id,r.id,n,dt*p.workFraction);
     if(st.next<=time&&l.stock('mine:'+id,k)>=mparams.mine.carry){let q=e.dispatch(id,r.id,mparams.mine.carry,time,'carrier:'+k);st.next=time+2*r.dist[k]/mparams.mine.walkSpeed;}
@@ -241,7 +249,7 @@ function run(seed,maxHours=100,{mixedStart=true,policyMode='E02',traceFood=false
    }
    if(shortage)r.foodShortSeconds+=dt;
    if(sixteen){const book=upkeepBooks.get(r.id),ratio=(n,d)=>d>0?Math.min(1,n/d):0,activeTrade=(r.tradeFlow.carrierWorkerSeconds-carrierBefore)/dt;
-     book.advance(dt,{camp:Number(!!r.buildings.camp),house:ratio(r.civilians+r.workers+r.military, housing(r)+four.metrics(r,time).civilHousingSlots),farm:ratio(farmAssigned,farmSlots(r)),market:ratio(activeTrade,four.slots(r,'market')),bakery:ratio(serviceStaff,r.buildings.bakery*foodRules.staffSlots),depot:ratio(serviceCarriers+activeTrade+Object.keys(mineJobs).length+construction,four.slots(r,'depot')),barracks:ratio(pops.get(r.id).count('military'),r.buildings.barracks*2)});
+     book.advance(dt,{camp:Number(!!r.buildings.camp),house:ratio(r.civilians+r.workers+r.military, housing(r)+four.metrics(r,time).civilHousingSlots),farm:ratio(farmAssigned,farmSlots(r)),market:ratio(activeTrade,four.slots(r,'market')),bakery:ratio(serviceStaff,r.buildings.bakery*foodRules.staffSlots),depot:ratio(twenty?relayCarriers:serviceCarriers+activeTrade+Object.keys(mineJobs).length+construction,four.slots(r,'depot')),barracks:ratio(pops.get(r.id).count('military'),r.buildings.barracks*2)});
      r.maintenanceDue=book.due.wood;r.maintenancePaid=book.paid.wood;
    }else{const maintenance=Object.entries(r.buildings).reduce((s,[k,n])=>s+n*p.buildings[k].maintenance,0)*dt/3600;
    r.maintenanceDue+=maintenance;r.maintenancePaid+=costSink(r,'wood',maintenance,'building maintenance');}
@@ -288,7 +296,7 @@ function run(seed,maxHours=100,{mixedStart=true,policyMode='E02',traceFood=false
    }
   }
  }
- const saveSignature=()=>digest([p,mparams,e04config,populationRules,foodRules,constructionRules,tradeRules,siteRules,cropRules,maintenanceRules,shockRules,require('./readiness-parameters-e11.json')]);
+ const saveSignature=()=>digest([p,mparams,e04config,populationRules,foodRules,constructionRules,tradeRules,siteRules,cropRules,maintenanceRules,shockRules,require('./readiness-parameters-e11.json'),...(twenty?[depotRules]:[])]);
  let saved=null,restoredTime=0,executedTicks=0;
  if((saveAt!==null||resumeState)&&!nineteen)throw Error('snapshot mode requires E19');
  if(saveAt!==null&&(!Number.isInteger(saveAt)||saveAt<dt||saveAt%dt||saveAt>maxHours*3600))throw Error('invalid save time');
@@ -301,7 +309,7 @@ function run(seed,maxHours=100,{mixedStart=true,policyMode='E02',traceFood=false
     sites:[...sites].map(([id,v])=>[id,own(v,['l','p'])]),contracts:[...contracts].map(([id,v])=>[id,own(v,['l','p'])]),
     natural:[...natural].map(([id,v])=>[id,{sites:v.sites,progress:[...v.progress]}]),
     cropFarms:[...cropFarms].map(([id,vs])=>[id,[...vs].map(([aid,v])=>[aid,own(v,['l','p'])])]),
-    upkeep:[...upkeepBooks].map(([id,v])=>[id,{...own(v,['l','p','embodied']),embodied:[...v.embodied]}])});
+    upkeep:[...upkeepBooks].map(([id,v])=>[id,{...own(v,['l','p','embodied']),embodied:[...v.embodied]}]),...(twenty?{relays:[...relays].map(([id,v])=>[id,own(v,['l','p'])])}:{})});
  }
  function restore(s){
    if(s.seed!==seed||s.mixedStart!==mixedStart||s.policyMode!==policyMode||s.signature!==saveSignature()||!Number.isInteger(s.time)||s.time%dt||s.time>maxHours*3600)throw Error('save context mismatch');
@@ -318,6 +326,7 @@ function run(seed,maxHours=100,{mixedStart=true,policyMode='E02',traceFood=false
    natural.clear();for(const [id,v] of s.natural)natural.set(id,hydrate(ResourceSites,{sites:v.sites,progress:new Map(v.progress)}));
    cropFarms.clear();for(const [id,vs] of s.cropFarms)cropFarms.set(id,new Map(vs.map(([aid,v])=>[aid,hydrate(FarmCycle,v,{l,p:cropRules})])));
    upkeepBooks.clear();for(const [id,v] of s.upkeep)upkeepBooks.set(id,hydrate(MaintenanceBook,v,{l,p:maintenanceRules,embodied:new Map(v.embodied)}));
+   if(twenty){relays.clear();for(const [id,v] of s.relays)relays.set(id,hydrate(DepotRelay,v,{l,p:depotRules}));}
    accessEvent=activeAccessEvent(s.time,shockRules);if((accessEvent?.id||null)!==s.accessEvent)throw Error('save event mismatch');restoredTime=s.time;simTime=s.time;
    if(!l.check()||realms.some(r=>pops.get(r.id).total()!==r.demographics.startPopulation+pops.get(r.id).arrivals-pops.get(r.id).departures))throw Error('save conservation failed');
  }
@@ -336,13 +345,13 @@ function run(seed,maxHours=100,{mixedStart=true,policyMode='E02',traceFood=false
     const summary=realms.map(r=>{const mines={};for(const k of ['gold','iron']){const id=r.id+':'+k,m=e.mines.get(id);const inflight=[...e.inFlight].filter(q=>q.realm===r.id&&q.r===k).reduce((v,q)=>v+q.amount,0);mines[k]={owner:m.owner,extracted:r.mined[k],atMine:l.stock('mine:'+id,k),inTransit:inflight,delivered:r.mined[k]-l.stock('mine:'+id,k)-inflight};}
       if(five){const pop=pops.get(r.id);Object.assign(r.demographics,{arrivals:pop.arrivals,departures:pop.departures,trainees:pop.queue.length,completed:{...pop.completed},training:clone(pop.queue)});if(pop.total()!==r.demographics.startPopulation+pop.arrivals-pop.departures)throw Error('population conservation failed');}
       const site=nine?sites.get(r.id):null;const openSite=site?{cost:site.cost,workDone:site.workDone,requiredWork:site.requiredWork,raw:Object.fromEntries(Object.keys(site.cost).map(k=>[k,l.stock(site.rawId,k)])),prepared:Object.fromEntries(Object.keys(site.cost).map(k=>[k,l.stock(site.readyId,k)])),delivered:site.delivered()}:null;
-      const book=sixteen?upkeepBooks.get(r.id):null;
-      return {...clone(r),...(sixteen?{buildingMaintenance:{due:{...book.due},paid:{...book.paid},outstanding:book.outstanding(),workerSeconds:book.workerSeconds,embodied:Object.fromEntries(book.embodied)}}:{}),...(thirteen?{farmCycles:[...cropFarms.get(r.id).values()].map(f=>({plots:f.plots.map(x=>({...x})),planted:f.planted,seedUsed:f.seedUsed,harvested:f.harvested,delivered:f.delivered,fieldStock:l.stock(f.field,'food')}))}:{}),...(nine?{openSite}:{}),...(seven?{foodServices:bakeries.get(r.id).map(s=>({delivered:s.delivered,raw:s.raw(),prepared:s.prepared,inventory:s.inventory(),served:s.served,sales:s.sales,scrap:s.scrap}))}:{}),...(six?{payroll:{due:wageBooks.get(r.id).due,paid:wageBooks.get(r.id).paid,owed:wageBooks.get(r.id).owed()}}:{}),...(four?{assets:four.assets(r),metrics:four.metrics(r,t)}:{}),ruleset:nineteen?'E19-resumable-state':eighteen?shockRules.version:seventeen?'E17-post-stage-opportunity-investment':sixteen?maintenanceRules.version:fifteen?'E15-established-crop-start':fourteen?'E14-near-term-food-policy':thirteen?cropRules.version:twelve?siteRules.version:eleven?'E11-commercial-operational-readiness':ten?tradeRules.version:nine?constructionRules.version:eight?'E08-marginal-investment-policy':seven?foodRules.version:six?'E06-payroll-liabilities':five?populationRules.version:four?e04config.version:p.version,stock:{...l.account(r.id)},household:l.stock('household:'+r.id,'gold'),mines};});
+      const book=sixteen?upkeepBooks.get(r.id):null,relay=twenty?relays.get(r.id):null;
+      return {...clone(r),...(twenty?{depotRelay:relay?{gathered:{...relay.gathered},delivered:{...relay.delivered},inventory:{wood:relay.inventory('wood'),stone:relay.inventory('stone')},carrierWorkerSeconds:relay.carrierWorkerSeconds}:null}:{}),...(sixteen?{buildingMaintenance:{due:{...book.due},paid:{...book.paid},outstanding:book.outstanding(),workerSeconds:book.workerSeconds,embodied:Object.fromEntries(book.embodied)}}:{}),...(thirteen?{farmCycles:[...cropFarms.get(r.id).values()].map(f=>({plots:f.plots.map(x=>({...x})),planted:f.planted,seedUsed:f.seedUsed,harvested:f.harvested,delivered:f.delivered,fieldStock:l.stock(f.field,'food')}))}:{}),...(nine?{openSite}:{}),...(seven?{foodServices:bakeries.get(r.id).map(s=>({delivered:s.delivered,raw:s.raw(),prepared:s.prepared,inventory:s.inventory(),served:s.served,sales:s.sales,scrap:s.scrap}))}:{}),...(six?{payroll:{due:wageBooks.get(r.id).due,paid:wageBooks.get(r.id).paid,owed:wageBooks.get(r.id).owed()}}:{}),...(four?{assets:four.assets(r),metrics:four.metrics(r,t)}:{}),ruleset:twenty?depotRules.version:nineteen?'E19-resumable-state':eighteen?shockRules.version:seventeen?'E17-post-stage-opportunity-investment':sixteen?maintenanceRules.version:fifteen?'E15-established-crop-start':fourteen?'E14-near-term-food-policy':thirteen?cropRules.version:twelve?siteRules.version:eleven?'E11-commercial-operational-readiness':ten?tradeRules.version:nine?constructionRules.version:eight?'E08-marginal-investment-policy':seven?foodRules.version:six?'E06-payroll-liabilities':five?populationRules.version:four?e04config.version:p.version,stock:{...l.account(r.id)},household:l.stock('household:'+r.id,'gold'),mines};});
     const point={hours:t/3600,conserved:true,world,realms:summary,...(eighteen?{accessEvent:accessEvent?.id||null}:{}),...(ten?{tradeContracts:[...contracts.values()].map(c=>({id:c.id,seller:c.seller,buyer:c.buyer,resource:c.resource,carrier:c.carrier,quantity:c.quantity,price:c.price,delivered:c.delivered,paid:c.paid,goodsReserved:l.stock(c.goods,c.resource),goldReserved:l.stock(c.payment,'gold')}))}:{})};checkpoints.push(nineteen?clone(point):point);
    }
    if(saveAt===t){saved=capture();break;}
  }
  return {seed,mixedStart,...(improved?{policyMode}:{}),kind:'synthetic flow probe, not B83 or actual AI',checkpoints,...(traceFood?{foodEvents}:{}),...((saved||resumeState)?{executedTicks}:{}),...(saved?{snapshot:saved}:{})};
 }
-if(require.main===module){const h=Number(process.argv[2]||100),seeds=(process.argv[3]||'17,21,34').split(',').map(Number);const policyMode=process.argv[4]||'E02';console.log(JSON.stringify({version:policyMode==='E19'?'E19-resumable-state':policyMode==='E18'?shockRules.version:policyMode==='E17'?'E17-post-stage-opportunity-investment':policyMode==='E16'?maintenanceRules.version:policyMode==='E15'?'E15-established-crop-start':policyMode==='E14a'?'E14a-forecast-only':policyMode==='E14'?'E14-near-term-food-policy':policyMode==='E13'?cropRules.version:policyMode==='E12'?siteRules.version:policyMode==='E11'?'E11-commercial-operational-readiness':policyMode==='E10'?tradeRules.version:policyMode==='E09'?constructionRules.version:policyMode==='E08'?'E08-marginal-investment-policy':policyMode==='E07'?foodRules.version:policyMode==='E06a'?'E06a-pre-policy-settlement-missing':policyMode==='E06'?'E06-payroll-liabilities':policyMode==='E05'?populationRules.version:policyMode==='E04'?e04config.version:policyMode==='E03'?'E03-workforce-policy':p.version,runs:seeds.flatMap(seed=>[true,false].map(mixedStart=>run(seed,h,{mixedStart,policyMode})))},null,2));}
+if(require.main===module){const h=Number(process.argv[2]||100),seeds=(process.argv[3]||'17,21,34').split(',').map(Number);const policyMode=process.argv[4]||'E02';console.log(JSON.stringify({version:policyMode==='E20'?depotRules.version:policyMode==='E19'?'E19-resumable-state':policyMode==='E18'?shockRules.version:policyMode==='E17'?'E17-post-stage-opportunity-investment':policyMode==='E16'?maintenanceRules.version:policyMode==='E15'?'E15-established-crop-start':policyMode==='E14a'?'E14a-forecast-only':policyMode==='E14'?'E14-near-term-food-policy':policyMode==='E13'?cropRules.version:policyMode==='E12'?siteRules.version:policyMode==='E11'?'E11-commercial-operational-readiness':policyMode==='E10'?tradeRules.version:policyMode==='E09'?constructionRules.version:policyMode==='E08'?'E08-marginal-investment-policy':policyMode==='E07'?foodRules.version:policyMode==='E06a'?'E06a-pre-policy-settlement-missing':policyMode==='E06'?'E06-payroll-liabilities':policyMode==='E05'?populationRules.version:policyMode==='E04'?e04config.version:policyMode==='E03'?'E03-workforce-policy':p.version,runs:seeds.flatMap(seed=>[true,false].map(mixedStart=>run(seed,h,{mixedStart,policyMode})))},null,2));}
 module.exports={run,transferLot};

@@ -157,3 +157,17 @@ jobs:
           node -e "const a=require('/tmp/e19-meta.json'), b=require('./results/E19-save-metadata.json'); for(const k of ['saveTime','sha256','rawBytes','executedTicks','construction','contracts','training','mineTransit','crops'])if(a[k]!==b[k])throw Error('save metadata differs: '+k);"
           cat /tmp/e19-meta.json /tmp/e19-control.json
           echo "E19 actual reload: 24h save + 76h resume identical to uninterrupted 100h; full state and checkpoint digest exact"
+  depot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Reproduce E20 physical depot relay and exposed farm deadlock
+        run: |
+          node lab/flow.cjs 100 17,21,34 E20 > /tmp/flow-e20.json
+          node lab/e20-summary.cjs /tmp/flow-e20.json > /tmp/e20-summary.json
+          cmp /tmp/e20-summary.json results/E20-relay-summary.json
+          echo "E20 reproducible; relay accounting passes, economy rejected due to farm-upgrade policy deadlock"

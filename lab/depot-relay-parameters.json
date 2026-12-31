@@ -1,0 +1,6 @@
+{
+ "version":"E20-physical-depot-relay",
+ "cartCarry":30,"cartSpeed":1.5,"handlingSeconds":16,"workFraction":0.7,
+ "depotFractionOfNearestRoute":0.4,
+ "notes":"Experimental physical consolidation: one cart can carry 30 versus a worker's 10. Existing materials, no world stock cap. A depot is a waypoint with actual route length and actual carrier labour; direct haul remains available. Upgrade slots increase possible concurrent cart workers, not a magic production multiplier. All numbers hypotheses."
+}
