@@ -1,0 +1,6 @@
+{
+ "version":"E09-construction-logistics-hypotheses",
+ "preparationWorkerSecondsPerUnit":{"wood":0.6,"stone":1.2,"iron":1.8,"food":0,"gold":0},
+ "carry":10,"walkSpeed":1.5,"handlingSeconds":12,
+ "notes":"Experimental physical resource workflow. Same materials, no invented global resource or clock gate. Active work on preparation, transport and assembly; no global caps. Values hypotheses for calibration."
+}

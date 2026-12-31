@@ -68,3 +68,9 @@ jobs:
           node lab/e07-summary.cjs /tmp/flow-e08.json > /tmp/e08-summary.json
           cmp /tmp/e08-summary.json results/E08-investment-summary.json
           echo "E08 reproducible; idle bakery exploit corrected in policy; economic progression and trade pathway rejected"
+      - name: Reproduce E09 construction preparation, transport and assembly
+        run: |
+          node lab/flow.cjs 100 17,21,34 E09 > /tmp/flow-e09.json
+          node lab/e09-summary.cjs /tmp/flow-e09.json > /tmp/e09-summary.json
+          cmp /tmp/e09-summary.json results/E09-construction-summary.json
+          echo "E09 reproducible; physical construction and conservation validated; progression improved but not accepted"

@@ -29,3 +29,6 @@ Run `node lab/flow.cjs 100 17,21,34 E07` and inspect `docs/E07-FOOD-SERVICE-AR.m
 
 ### E08 — investment policy addresses operational bottlenecks (rejected economy)
 Run `node lab/flow.cjs 100 17,21,34 E08`. The tested ruler avoids expanding idle facilities and re-evaluates viable paths. The formerly stalled realm progressed; all 30 advanced too quickly, and commercial eligibility's redundant capacity thresholds require redesign. See `docs/E08-INVESTMENT-AR.md`.
+
+### E09 — construction materials and physical work (candidate, not accepted)
+Run `node lab/flow.cjs 100 17,21,34 E09`. Same cost as E08; building materials are reserved, prepared, hauled and assembled with real worker time. Median final level moved from 161.5 to 458 minutes. See `docs/E09-CONSTRUCTION-AR.md`.
