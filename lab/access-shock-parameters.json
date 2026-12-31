@@ -1,0 +1,8 @@
+{
+ "version":"E18-access-disruption-scenario",
+ "events":[
+  {"id":"early-river-crossing-closed","startSeconds":7200,"durationSeconds":2400,"remoteSiteSuffix":":1","tradeDetourDistance":20},
+  {"id":"later-road-damage","startSeconds":86400,"durationSeconds":3600,"remoteSiteSuffix":":1","tradeDetourDistance":25}
+ ],
+ "notes":"Deterministic stress scenario only. Distant access routes temporarily unavailable and trade uses actual longer detour distance; no resources removed, no wealth-dependent trigger, no guaranteed outcome. Durations correspond to two and three B83 world days."
+}

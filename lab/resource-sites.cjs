@@ -3,7 +3,8 @@
 class ResourceSites{
  constructor(sites){this.sites=[];this.progress=new Map();for(const s of sites)this.add(s);}
  add(s){if(!s.id||this.sites.some(x=>x.id===s.id)||!Number.isInteger(s.slots)||s.slots<1||!Number.isFinite(s.distance)||s.distance<0)throw Error('invalid site');this.sites.push({...s});}
- entries(resource,extras=[]){return [...this.sites,...extras].filter(x=>x.resource===resource&&x.slots>0).sort((a,b)=>a.distance-b.distance||a.id.localeCompare(b.id));}
+ setAccess(id,open){const site=this.sites.find(s=>s.id===id);if(!site)throw Error('unknown natural site');site.closed=!open;}
+ entries(resource,extras=[]){return [...this.sites,...extras].filter(x=>x.resource===resource&&x.slots>0&&!x.closed).sort((a,b)=>a.distance-b.distance||a.id.localeCompare(b.id));}
  capacity(resource,extras=[]){return this.entries(resource,extras).reduce((n,s)=>n+s.slots,0);}
  assignments(resource,workers,q,extras=[]){if(!Number.isInteger(workers)||workers<0)throw Error('invalid worker count');let left=workers;const rows=[];for(const s of this.entries(resource,extras)){const n=Math.min(left,s.slots);if(!n)break;const cycle=q.carry/q.rate+2*s.distance*q.distanceFactor/q.speed;rows.push({site:s,n,cycle});left-=n;}return rows;}
  forecast(resource,workers,q,extras=[]){return this.assignments(resource,workers,q,extras).reduce((n,x)=>n+x.n*q.carry*q.workFraction/x.cycle,0);}

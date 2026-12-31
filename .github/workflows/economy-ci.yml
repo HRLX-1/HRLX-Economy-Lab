@@ -122,3 +122,20 @@ jobs:
           node lab/e17-summary.cjs /tmp/flow-e17.json > /tmp/e17-summary.json
           cmp /tmp/e17-summary.json results/E17-post-stage-summary.json
           echo "E17 reproducible; voluntary post-stage investments completed; economy remains candidate"
+  stress:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Reproduce E18 matched control and access stress
+        run: |
+          node lab/e18-matrix.cjs E17 > /tmp/flow-e18-control.json
+          node lab/e18-summary.cjs /tmp/flow-e18-control.json > /tmp/e18-control-summary.json
+          cmp /tmp/e18-control-summary.json results/E18-matched-control-summary.json
+          node lab/e18-matrix.cjs E18 > /tmp/flow-e18.json
+          node lab/e18-summary.cjs /tmp/flow-e18.json > /tmp/e18-summary.json
+          cmp /tmp/e18-summary.json results/E18-access-summary.json
+          echo "E18 reproduced both matched scenarios; closure and recovery validated; one natural early shortage"
