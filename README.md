@@ -23,3 +23,6 @@ Run `node lab/flow.cjs 100 17,21,34 E05`. Worker/soldier recruitment converts ex
 
 ### E06 — actual payroll liabilities and decision ordering (rejected economy)
 Run `node lab/flow.cjs 100 17,21,34 E06a` for the late-settlement comparison, or `E06` for payroll-first scenario policy. No universal force limit or forced player spending policy. See `docs/E06-PAYROLL-AR.md` for measured reduction in debt and army size caused by real payments; progression remains too fast.
+
+### E07 — staffed food service (rejected)
+Run `node lab/flow.cjs 100 17,21,34 E07` and inspect `docs/E07-FOOD-SERVICE-AR.md`. The bakery consumes real materials and labor and sells actual food. The scenario discovered a policy error: a cashless realm built 708 idle bakeries. No new global resource or artificial building cap was introduced.

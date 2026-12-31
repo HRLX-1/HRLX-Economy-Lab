@@ -56,3 +56,9 @@ jobs:
           node lab/e05-summary.cjs /tmp/flow-e06.json > /tmp/e06-summary.json
           cmp /tmp/e06-summary.json results/E06-payroll-summary.json
           echo "E06a and E06 deterministic; obligation timing correction proven, progression not accepted"
+      - name: Reproduce E07 real bakery production and transport
+        run: |
+          node lab/flow.cjs 100 17,21,34 E07 > /tmp/flow-e07.json
+          node lab/e07-summary.cjs /tmp/flow-e07.json > /tmp/e07-summary.json
+          cmp /tmp/e07-summary.json results/E07-food-service-summary.json
+          echo "E07 reproducible; food service conservation passed; stalled investment policy and progression rejected"

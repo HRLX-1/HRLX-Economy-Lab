@@ -1,0 +1,12 @@
+{
+ "version": "E07-food-service-hypotheses",
+ "staffSlots": 2,
+ "foodPerWorkerSecond": 0.18,
+ "yield": 0.9,
+ "priceGoldPerFood": 0.12,
+ "carry": 10,
+ "walkSpeed": 1.5,
+ "handlingSeconds": 12,
+ "notes": "Hypothesis: same food commodity held in separate raw/prepared accounts; conversion loss is explicitly counted. Actual transporter time and operator work; price and yield to be calibrated. No new global resource, no artificial stock cap.",
+ "wageGoldPerWorkerSecond": 0.0125
+}
