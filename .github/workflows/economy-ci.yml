@@ -17,9 +17,15 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --test tests/core.test.cjs
+      - run: node --test tests/*.test.cjs
       - name: Reproduce mine sweep (24 conservation checkpoints)
         run: |
           node lab/mine-sweep.cjs > /tmp/mine-sweep.json
           cmp /tmp/mine-sweep.json results/E01-mine-sweep.json
           echo "Mine sweep matches all 24 checkpoints and original results"
+      - name: Reproduce E02 flow probe (6 worlds, 120 realm checkpoints)
+        run: |
+          node lab/flow.cjs 100 17,21,34 > /tmp/flow.json
+          node lab/flow-summary.cjs /tmp/flow.json > /tmp/flow-summary.json
+          cmp /tmp/flow-summary.json results/E02-flow-summary.json
+          echo "E02 reproducible; economic outcome rejected, not a balance pass"

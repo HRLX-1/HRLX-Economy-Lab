@@ -1,0 +1,27 @@
+{
+ "version":"E02-flow-probe",
+ "timeStep":30,
+ "workFraction":0.7,
+ "production":{"food":0.58,"wood":0.60,"stone":0.42},
+ "workerConsumption":0.035,"soldierConsumption":0.045,"civilConsumption":0.025,
+ "carry":10,"speed":1.5,
+ "initial":{"food":200,"wood":200,"stone":100,"gold":0,"iron":0},
+ "initialWorkers":5,"initialMilitary":2,
+ "recruit":{"food":50},
+ "buildings":{
+  "camp":{"cost":{"wood":40},"work":24,"housing":10,"maintenance":0},
+  "house":{"cost":{"wood":50},"work":28,"housing":5,"civilHousing":12,"maintenance":0.3},
+  "farm":{"cost":{"wood":70},"work":24,"slots":3,"maintenance":0.6},
+  "market":{"cost":{"wood":120},"work":40,"maintenance":0.4},
+  "bakery":{"cost":{"wood":80,"stone":20},"work":32,"maintenance":0.6},
+  "depot":{"cost":{"wood":60},"work":28,"maintenance":0.3},
+  "barracks":{"cost":{"wood":140,"stone":20},"work":56,"maintenance":0.6}
+ },
+ "upgrade":[null,{"wood":360,"stone":180,"food":150},{"wood":720,"stone":390,"food":240},{"wood":1200,"stone":700,"food":400,"gold":150,"iron":100}],
+ "upgradeWork":[null,50,80,120],
+ "tradeLot":50,
+ "marketBaseGold":25,
+ "service":{"food":2,"gold":3,"periodSeconds":10},
+ "civilMigration":{"periodSeconds":20,"foodPerArrival":2},
+ "candidateNotes":"All operating costs, migration cadence, synthetic distances, policy thresholds and aggregate transport are test hypotheses, not approved game changes. Use exact B83 baseline separately."
+}

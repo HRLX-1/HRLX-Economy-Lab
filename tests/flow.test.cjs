@@ -1,0 +1,5 @@
+const {test}=require('node:test'),a=require('node:assert/strict');
+const {run,transferLot}=require('../lab/flow.cjs'),{ResourceLedger}=require('../lab/core.cjs');
+test('finite trade with announced offers and requests, no currency mint',()=>{const l=new ResourceLedger({A:{wood:100},B:{gold:100}});a.equal(transferLot(l,{realm:'A',r:'wood',amount:60},{realm:'B',r:'wood',amount:50},25,50),50);a.equal(l.stock('A','wood'),50);a.equal(l.stock('B','gold'),75);a.ok(l.check());a.equal(transferLot(l,{realm:'A',r:'wood',amount:50},{realm:'B',r:'wood',amount:50},1000,50),0);});
+test('flow simulation deterministic, equal economics, all resource accounting balances, checkpoints exist',()=>{const one=run(17,1),two=run(17,1);a.deepEqual(one,two);a.equal(one.checkpoints[0].hours,1);a.equal(one.checkpoints[0].realms.length,5);a.ok(one.checkpoints[0].conserved);a.ok(one.checkpoints[0].realms.every(r=>Object.values(r.stock).every(n=>n>=-1e-8)));});
+test('profile names are experimental preferences not economic multipliers',()=>{const x=run(21,1);a.ok(x.checkpoints[0].realms.every(r=>r.ruleset==='E02-flow-probe'));});

@@ -5,12 +5,14 @@ const finite=n=>typeof n==='number'&&Number.isFinite(n);
 function quantity(n){if(!finite(n)||n<0)throw new RangeError('invalid quantity');return n;}
 function resource(r){if(!R.includes(r))throw new RangeError('invalid resource');return r;}
 const empty=()=>Object.fromEntries(R.map(r=>[r,0]));
+// Compensated summation avoids cancellation drift across long source/sink histories.
+function accumulate(values,correction,r,n){const y=n-correction[r],t=values[r]+y;correction[r]=(t-values[r])-y;values[r]=t;}
 class ResourceLedger{
- constructor(accounts={}){this.accounts=Object.create(null);this.open=Object.create(null);this.in=empty();this.out=empty();this.events=[];for(const [id,values] of Object.entries(accounts)){const a=this.account(id);for(const [r,n] of Object.entries(values)){resource(r);a[r]=quantity(n);this.open[r]=(this.open[r]||0)+n;}}}
+ constructor(accounts={}){this.accounts=Object.create(null);this.open=Object.create(null);this.in=empty();this.out=empty();this.inCorrection=empty();this.outCorrection=empty();this.events=[];for(const [id,values] of Object.entries(accounts)){const a=this.account(id);for(const [r,n] of Object.entries(values)){resource(r);a[r]=quantity(n);this.open[r]=(this.open[r]||0)+n;}}}
  account(id){if(typeof id!=='string'||!id)throw Error('account id required');return this.accounts[id]??(this.accounts[id]=empty());}
  stock(id,r){return this.account(id)[resource(r)];}
- add(id,r,n,cause){quantity(n);resource(r);if(!cause)throw Error('source required');this.account(id)[r]+=n;this.in[r]+=n;if(n)this.events.push({kind:'source',id,r,n,cause});}
- remove(id,r,n,cause){quantity(n);resource(r);if(!cause)throw Error('sink required');if(this.stock(id,r)+1e-10<n)throw Error('insufficient '+r);this.account(id)[r]-=n;this.out[r]+=n;if(n)this.events.push({kind:'sink',id,r,n,cause});}
+ add(id,r,n,cause){quantity(n);resource(r);if(!cause)throw Error('source required');this.account(id)[r]+=n;accumulate(this.in,this.inCorrection,r,n);if(n)this.events.push({kind:'source',id,r,n,cause});}
+ remove(id,r,n,cause){quantity(n);resource(r);if(!cause)throw Error('sink required');if(this.stock(id,r)+1e-10<n)throw Error('insufficient '+r);this.account(id)[r]-=n;accumulate(this.out,this.outCorrection,r,n);if(n)this.events.push({kind:'sink',id,r,n,cause});}
  transfer(from,to,r,n,cause){quantity(n);resource(r);if(!cause||from===to)throw Error('invalid transfer');if(this.stock(from,r)+1e-10<n)throw Error('insufficient '+r);this.account(from)[r]-=n;this.account(to)[r]+=n;if(n)this.events.push({kind:'transfer',from,to,r,n,cause});}
  check(){for(const r of R){let total=0;for(const v of Object.values(this.accounts)){if(!finite(v[r])||v[r]<-1e-8)return false;total+=v[r];}const expected=(this.open[r]||0)+this.in[r]-this.out[r];if(Math.abs(total-expected)>Math.max(1e-8,Math.abs(expected)*1e-10))return false;}return true;}
 }

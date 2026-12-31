@@ -1,0 +1,138 @@
+'use strict';
+// E02: headless synthetic economic flow experiment — not B83 implementation, not the AI engine.
+const {Economy,ResourceLedger,buildingCapacity,quoteTrade}=require('./core.cjs');
+const p=require('./flow-parameters.json'),mparams=require('./parameters.json');
+const R=['food','wood','stone','gold','iron'];
+const TYPES=['agricultural','commercial','military','industrial','balanced'];
+const pref={agricultural:[1.5,1,.8,1.0,.7],commercial:[1,.9,.8,1.4,1.4],military:[1.1,1,1.1,.8,1.5],industrial:[.9,1.2,1.5,.9,1.3],balanced:[1,1,1,1,1]};
+const clone=x=>JSON.parse(JSON.stringify(x));
+const zero=()=>Object.fromEntries(R.map(k=>[k,0]));
+function can(l,id,cost){return Object.entries(cost).every(([r,n])=>l.stock(id,r)>=n);}
+function spend(l,id,cost,reason){if(!can(l,id,cost))return false;for(const [r,n] of Object.entries(cost))l.remove(id,r,n,reason);return true;}
+function transferLot(l,offer,request,price,lot){
+ if(offer.realm===request.realm||offer.r!==request.r||offer.r==='gold'||!Number.isFinite(price)||price<=0||lot<=0)return 0;
+ if(offer.amount<lot||request.amount<lot||l.stock(offer.realm,offer.r)<lot||l.stock(request.realm,'gold')<price)return 0;
+ // Settlement sees only the announced quantities and validates each actual balance.
+ l.transfer(offer.realm,request.realm,offer.r,lot,'market goods');l.transfer(request.realm,offer.realm,'gold',price,'market payment');return lot;
+}
+function mapFor(seed,i){let z=Math.abs(Math.imul(seed+31,i+179));return {food:6+z%19,wood:5+(z>>>3)%22,stone:10+(z>>>5)%40,gold:25+(z>>>8)%68,iron:30+(z>>>10)%79};}
+function buildCost(type,n){const b=p.buildings[type];const factor=['house','farm','market','bakery'].includes(type)?2**Math.min(n,3):1;return Object.fromEntries(Object.entries(b.cost).map(([k,v])=>[k,v*factor]));}
+function makeRealm(id,profile,seed,i,established){
+ return {id,profile,dist:mapFor(seed,i),stage:established?2:0,workers:established?12:p.initialWorkers,military:established?4:p.initialMilitary,civilians:established?8:0,
+ buildings:{camp:established?1:0,house:established?2:0,farm:established?1:0,market:established?1:0,bakery:0,depot:0,barracks:established?1:0},
+ project:null,levels:{farm:1},progress:zero(),produced:zero(),consumed:zero(),unmet:zero(),trade:{bought:zero(),sold:zero(),paid:0,earned:0},serviceVisits:0,serviceGold:0,employmentWages:0,maintenanceDue:0,maintenancePaid:0,stages:[{stage:established?2:0,t:0}],foodShortSeconds:0,recruits:0,created:0,workerJobs:{},mined:zero(),mineDelivered:zero()};
+}
+function run(seed,maxHours=100,{mixedStart=true}={}){
+ const dt=p.timeStep,realms=TYPES.map((profile,i)=>makeRealm('R'+i,profile,seed,i,mixedStart&&i<2)),start={};
+ for(const r of realms){start[r.id]=r.stage?{food:450,wood:480,stone:200,gold:150,iron:60}:clone(p.initial);start['household:'+r.id]={gold:0};}
+ // A finite public exchange holds real assets; no currency or goods appear on an executed trade.
+ start.exchange={food:100,wood:100,stone:100,gold:600,iron:0};
+ const e=new Economy(mparams,Object.fromEntries(Object.entries(start).filter(([k])=>!k.startsWith('household:')&&k!=='exchange')));
+ // Both treasury and household/market accounts in one journal.
+ for(const [id,v] of Object.entries(start))if(id.startsWith('household:')||id==='exchange'){for(const [k,n] of Object.entries(v))if(n){e.ledger.account(id)[k]=n;e.ledger.open[k]=(e.ledger.open[k]||0)+n;}}
+ const l=e.ledger,checkpoints=[],mstat={};
+ for(const r of realms)for(const k of ['gold','iron']){const id=r.id+':'+k;const size=['small','medium','large'][(seed+Number(r.id.slice(1))+(k==='iron'?1:0))%3];e.addMine(id,k,size,r.dist[k]);mstat[id]={next:0};}
+ function stock(r,k){return l.stock(r.id,k);}
+ function costSink(r,k,n,cause){const actual=Math.min(n,stock(r,k));if(actual>0)l.remove(r.id,k,actual,cause);r.consumed[k]+=actual;r.unmet[k]+=n-actual;return actual;}
+ function housing(r){return (r.stage?[0,10,12,16,24][r.stage]:8)+r.buildings.house*5;}
+ function enqueue(r,type,cost,work){if(r.project||!spend(l,r.id,cost,type==='upgrade'?'seat upgrade':type==='farm-upgrade'?'building upgrade':'building'))return false;r.project={type,left:work};return true;}
+ function policy(r,time){
+   if(r.stage===0){if(!r.project)enqueue(r,'camp',p.buildings.camp.cost,p.buildings.camp.work);return;}
+   if(r.project)return;
+   const w=pref[r.profile],b=r.buildings,free=housing(r)-r.workers-r.military-1,need=p.upgrade[r.stage]||{};
+   // Baseline-like cash upgrade rule deliberately retained in this probe to isolate flow; not final progression mechanic.
+   if(r.stage<4&&can(l,r.id,need)&&stock(r,'food')>=(need.food||0)+r.workers*25){enqueue(r,'upgrade',need,p.upgradeWork[r.stage]);return;}
+   if(free>0&&stock(r,'food')>Math.max(150,60+r.workers*18)&&spend(l,r.id,p.recruit,'recruitment')){r.workers++;r.recruits++;return;}
+   const options=[
+    {type:'house',score:(free<=1?3:0)+(r.civilians>=b.house*12?0.3:0)},
+    {type:'farm',score:(stock(r,'food')<r.workers*60?3:.3)*w[0]/(1+b.farm*.6)},
+    {type:'market',score:!b.market?2*w[3]:0},
+    {type:'depot',score:!b.depot?1.35*w[2]:0},
+    {type:'bakery',score:r.stage>=2&&r.civilians>1&&!b.bakery?1.4*w[3]:0},
+    {type:'barracks',score:r.stage>=2&&!b.barracks?1.2*w[4]:0}
+   ].filter(o=>o.score>0&&can(l,r.id,buildCost(o.type,b[o.type]))).sort((a,b)=>b.score-a.score||a.type.localeCompare(b.type));
+   const top=options[0];
+   if(top&&stock(r,'wood')>buildCost(top.type,b[top.type]).wood+10&&top.score>1){enqueue(r,top.type,buildCost(top.type,b[top.type]),p.buildings[top.type].work);return;}
+   if(b.farm&&r.levels.farm<r.stage&&stock(r,'food')<r.workers*50&&stock(r,'wood')>150){
+      enqueue(r,'farm-upgrade',{wood:100*r.levels.farm,stone:20*r.levels.farm},60*r.levels.farm);return;
+   }
+   if(b.barracks&&r.profile==='military'&&free>0&&stock(r,'food')>r.workers*70&&stock(r,'gold')>40&&spend(l,r.id,{food:60,gold:20},'military recruitment'))r.military++;
+ }
+ function work(r,time){
+   const assigned=zero();let available=r.workers;
+   if(r.project){const b=Math.min(2,available);available-=b;r.project.left-=b*dt;if(r.project.left<=0){const type=r.project.type;r.project=null;if(type==='upgrade'){r.stage++;r.stages.push({stage:r.stage,t:time});}else if(type==='farm-upgrade')r.levels.farm++;else {r.buildings[type]++;r.created++;if(type==='camp'){r.stage=1;r.stages.push({stage:1,t:time});}}}}
+   if(!r.stage)return;
+   const needs=p.upgrade[r.stage]||{},w=pref[r.profile];
+   const targets={food:Math.max(needs.food||0,r.workers*60+r.civilians*45),wood:Math.max(needs.wood||0,200),stone:Math.max(needs.stone||0,110),gold:Math.max(needs.gold||0,60),iron:Math.max(needs.iron||0,40)};
+   const workforceKeys=['food','wood','stone'];
+   const cap={food:3+r.buildings.farm*buildingCapacity(mparams,'farm',r.levels.farm,Math.max(1,r.stage)),wood:6,stone:5,gold:0,iron:0};
+   const mineJobs={};
+   if(r.stage>=3)for(const k of ['gold','iron']){
+     const m=e.mines.get(r.id+':'+k);
+     if(stock(r,k)<targets[k]&&available>=2){if(!m.owner){m.claim([r.id],dt);}else {let n=Math.min(m.slots,Math.max(1,Math.floor(available/3)));mineJobs[k]=n;available-=n+1;assigned[k]=n;}}
+   }
+   for(let i=0;i<available;i++){
+     const cand=workforceKeys.filter(k=>assigned[k]<cap[k]).sort((a,b)=>(w[workforceKeys.indexOf(b)]*(1+Math.max(0,targets[b]-stock(r,b))/targets[b])/(1+assigned[b]))-(w[workforceKeys.indexOf(a)]*(1+Math.max(0,targets[a]-stock(r,a))/targets[a])/(1+assigned[a])));
+     if(cand.length)assigned[cand[0]]++;
+   }
+   r.workerJobs={...assigned,carriers:Object.keys(mineJobs).length,construction:r.project?2:0};
+   for(const k of workforceKeys){
+     const distance=r.dist[k]*(r.buildings.depot?.65:1);
+     const eff=k==='food'&&r.buildings.farm?mparams.building.farm.effByLevel[r.levels.farm-1]:1;
+     const cycle=p.carry/(p.production[k]*eff)+2*distance/p.speed;
+     r.progress[k]+=assigned[k]*dt*p.workFraction/cycle;
+     const lots=Math.floor(r.progress[k]);if(lots){r.progress[k]-=lots;const amount=lots*p.carry;l.add(r.id,k,amount,'delivered production');r.produced[k]+=amount;}
+   }
+   for(const [k,n] of Object.entries(mineJobs)){
+    const id=r.id+':'+k,st=mstat[id];r.mined[k]+=e.extract(id,r.id,n,dt*p.workFraction);
+    if(st.next<=time&&l.stock('mine:'+id,k)>=mparams.mine.carry){let q=e.dispatch(id,r.id,mparams.mine.carry,time,'carrier:'+k);st.next=time+2*r.dist[k]/mparams.mine.walkSpeed;}
+   }
+   e.deliver(time);
+   const demand=dt*(r.workers*p.workerConsumption+r.military*p.soldierConsumption+r.civilians*p.civilConsumption);
+   const got=costSink(r,'food',demand,'daily food');if(got+1e-8<demand)r.foodShortSeconds+=dt;
+   const maintenance=Object.entries(r.buildings).reduce((s,[k,n])=>s+n*p.buildings[k].maintenance,0)*dt/3600;
+   r.maintenanceDue+=maintenance;r.maintenancePaid+=costSink(r,'wood',maintenance,'building maintenance');
+   if(r.civilians<r.buildings.house*12&&stock(r,'food')>r.workers*35&&time%60===0){costSink(r,'food',p.civilMigration.foodPerArrival,'immigration');r.civilians++;}
+   const hh='household:'+r.id;
+   const employers=r.buildings.farm+r.buildings.market+r.buildings.bakery;
+   const jobs=Math.min(r.civilians,employers*2,Math.floor(stock(r,'gold')));
+   if(jobs&&time%60===0){l.transfer(r.id,hh,'gold',jobs,'civil wages');r.employmentWages+=jobs;}
+   if(r.buildings.bakery&&time%60===0){const n=Math.min(r.civilians,r.buildings.bakery*6,Math.floor(l.stock(hh,'gold')/p.service.gold),Math.floor(stock(r,'food')/p.service.food));if(n){l.transfer(hh,r.id,'gold',n*p.service.gold,'bakery sales');costSink(r,'food',n*p.service.food,'bakery ingredients');r.serviceVisits+=n;r.serviceGold+=n*p.service.gold;}}
+ }
+ function market(){
+  // Policy declares offers and requests from its own information only. The market sees announcements.
+  for(const k of ['food','wood','stone','iron']){
+   const offers=[],requests=[];
+   for(const r of realms.filter(q=>q.buildings.market)){
+    const need=p.upgrade[r.stage]?.[k]||0,target=Math.max(100,need,k==='food'?r.workers*80:0);
+    const n=stock(r,k);if(n>target+100)offers.push({realm:r.id,r:k,amount:n-target});else if(n+50<target)requests.push({realm:r.id,r:k,amount:target-n});
+   }
+   const reserve=l.stock('exchange',k),money=l.stock('exchange','gold');
+   if(reserve>=p.tradeLot)offers.push({realm:'exchange',r:k,amount:reserve});
+   if(money>=10)requests.push({realm:'exchange',r:k,amount:Math.max(0,250-reserve)});
+   const demand=requests.reduce((n,x)=>n+x.amount,0),supply=offers.reduce((n,x)=>n+x.amount,0);
+   const price=Math.max(1,Math.round(quoteTrade(p.marketBaseGold,demand,supply)));
+   for(const bid of requests)for(const ask of offers){
+    if(bid.amount<p.tradeLot)break;
+    const amount=transferLot(l,ask,bid,price,p.tradeLot);if(!amount)continue;ask.amount-=amount;bid.amount-=amount;
+    const a=realms.find(r=>r.id===ask.realm),b=realms.find(r=>r.id===bid.realm);
+    if(a){a.trade.sold[k]+=amount;a.trade.earned+=price;}if(b){b.trade.bought[k]+=amount;b.trade.paid+=price;}
+   }
+  }
+ }
+ const marks=new Set([1,5,24,100,maxHours].filter(h=>h<=maxHours).map(h=>h*3600));
+ for(let t=dt;t<=maxHours*3600;t+=dt){
+   for(const r of realms){policy(r,t);work(r,t);}
+   if(t%60===0)market();
+   if(marks.has(t)){
+    if(!l.check()){const diffs=R.map(k=>{const actual=Object.values(l.accounts).reduce((n,a)=>n+a[k],0),expected=(l.open[k]||0)+l.in[k]-l.out[k];return {k,actual,expected,delta:actual-expected,totalIn:l.in[k],totalOut:l.out[k],negative:Object.entries(l.accounts).filter(([,a])=>a[k]<-1e-8).map(([id,a])=>[id,a[k]])};});throw Error('world conservation failed '+seed+' '+mixedStart+' at '+t+' '+JSON.stringify(diffs));}
+    const world=clone({sources:l.in,sinks:l.out,initial:l.open});
+    const summary=realms.map(r=>{const mines={};for(const k of ['gold','iron']){const id=r.id+':'+k,m=e.mines.get(id);const inflight=[...e.inFlight].filter(q=>q.realm===r.id&&q.r===k).reduce((v,q)=>v+q.amount,0);mines[k]={owner:m.owner,extracted:r.mined[k],atMine:l.stock('mine:'+id,k),inTransit:inflight,delivered:r.mined[k]-l.stock('mine:'+id,k)-inflight};}
+      return {...clone(r),ruleset:p.version,stock:{...l.account(r.id)},household:l.stock('household:'+r.id,'gold'),mines};});
+    checkpoints.push({hours:t/3600,conserved:true,world,realms:summary});
+   }
+ }
+ return {seed,mixedStart,kind:'synthetic flow probe, not B83 or actual AI',checkpoints};
+}
+if(require.main===module){const h=Number(process.argv[2]||100),seeds=(process.argv[3]||'17,21,34').split(',').map(Number);console.log(JSON.stringify({version:p.version,runs:seeds.flatMap(seed=>[true,false].map(mixedStart=>run(seed,h,{mixedStart})))},null,2));}
+module.exports={run,transferLot};

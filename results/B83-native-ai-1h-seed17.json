@@ -1,0 +1,399 @@
+{
+  "sourceSha256": "bb0415dffed830250e871534eed99194b03088194e9d74204f78a5c2cc2b2287",
+  "mode": "native-ai",
+  "results": [
+    {
+      "seed": 17,
+      "mode": "native-ai",
+      "seconds": 3600,
+      "dt": 0.2,
+      "initial": {
+        "food": 200,
+        "wood": 200,
+        "stone": 100,
+        "gold": 0,
+        "iron": 0
+      },
+      "towns": [
+        {
+          "stage": 0,
+          "t": 0
+        },
+        {
+          "stage": 1,
+          "t": 7.600000000000004
+        },
+        {
+          "stage": 2,
+          "t": 272.7999999999931
+        },
+        {
+          "stage": 3,
+          "t": 1478.000000000199
+        }
+      ],
+      "events": [
+        {
+          "t": 239.9999999999949,
+          "action": "upgrade",
+          "to": "village"
+        },
+        {
+          "t": 1430.000000000188,
+          "action": "upgrade",
+          "to": "town"
+        }
+      ],
+      "checkpoints": [
+        {
+          "t": 3599.999999998917,
+          "player": {
+            "stage": 3,
+            "stock": {
+              "food": 576.372000000011,
+              "wood": 1187.379999999993,
+              "stone": 827.6748,
+              "gold": 150,
+              "iron": 105
+            },
+            "delivered": {
+              "food": 1781.3119999999933,
+              "wood": 2107.3799999999937,
+              "stone": 1297.6748,
+              "gold": 150,
+              "iron": 105
+            },
+            "credit": {
+              "food": 1781.3119999999933,
+              "wood": 2107.3799999999937,
+              "stone": 1297.6748000000002,
+              "gold": 150,
+              "iron": 105
+            },
+            "debit": {
+              "food": 1404.9399999998877,
+              "wood": 1120,
+              "stone": 570,
+              "gold": 0,
+              "iron": 0
+            },
+            "categories": {
+              "construction": {
+                "credit": {
+                  "food": 0,
+                  "wood": 0,
+                  "stone": 0,
+                  "gold": 0,
+                  "iron": 0
+                },
+                "debit": {
+                  "food": 0,
+                  "wood": 40,
+                  "stone": 0,
+                  "gold": 0,
+                  "iron": 0
+                }
+              },
+              "engine": {
+                "credit": {
+                  "food": 1781.3119999999933,
+                  "wood": 2107.3799999999937,
+                  "stone": 1297.6748000000002,
+                  "gold": 150,
+                  "iron": 105
+                },
+                "debit": {
+                  "food": 1014.9399999999152,
+                  "wood": 0,
+                  "stone": 0,
+                  "gold": 0,
+                  "iron": 0
+                }
+              },
+              "upgrade": {
+                "credit": {
+                  "food": 0,
+                  "wood": 0,
+                  "stone": 0,
+                  "gold": 0,
+                  "iron": 0
+                },
+                "debit": {
+                  "food": 390,
+                  "wood": 1080,
+                  "stone": 570,
+                  "gold": 0,
+                  "iron": 0
+                }
+              }
+            },
+            "population": {
+              "workers": 5,
+              "military": 2,
+              "workerQueued": 0,
+              "free": 8,
+              "workerMax": 13,
+              "civil": 0
+            },
+            "jobs": {
+              "idle": 0,
+              "build": 0,
+              "farm": 0,
+              "fish": 0,
+              "wood": 2,
+              "stone": 1,
+              "food": 2,
+              "gold": 0,
+              "iron": 0
+            },
+            "mines": [
+              {
+                "type": "gold",
+                "amount": 130.00000000000273
+              },
+              {
+                "type": "iron",
+                "amount": 255.00000000003982
+              }
+            ],
+            "civil": {
+              "purse": 0,
+              "clock": 9.999999999999357,
+              "visits": 0,
+              "revenue": 0,
+              "wages": 0,
+              "wellbeing": 0.5,
+              "cursor": 0
+            },
+            "buildings": [
+              "town"
+            ]
+          },
+          "ai": [
+            {
+              "stage": 4,
+              "stock": {
+                "food": 1749.534000000002,
+                "wood": 1182.5819999999862,
+                "stone": 1027.3484,
+                "gold": 19.248000000000047,
+                "iron": 99.43760000000005
+              },
+              "delivered": {
+                "food": 8091.263999999999,
+                "wood": 6822.581999999982,
+                "stone": 3661.3484,
+                "gold": 385.248,
+                "iron": 199.43760000000006
+              },
+              "credit": {
+                "food": 11791.264000000001,
+                "wood": 6822.581999999987,
+                "stone": 3661.3483999999994,
+                "gold": 2450.2480000000005,
+                "iron": 249.43760000000003
+              },
+              "debit": {
+                "food": 10261.730000000603,
+                "wood": 5960,
+                "stone": 2784,
+                "gold": 2431,
+                "iron": 150
+              },
+              "categories": {
+                "engine": {
+                  "credit": {
+                    "food": 11791.264000000001,
+                    "wood": 6822.581999999987,
+                    "stone": 3661.3483999999994,
+                    "gold": 2450.2480000000005,
+                    "iron": 249.43760000000003
+                  },
+                  "debit": {
+                    "food": 10261.730000000603,
+                    "wood": 5960,
+                    "stone": 2784,
+                    "gold": 2431,
+                    "iron": 150
+                  }
+                }
+              },
+              "population": {
+                "workers": 33,
+                "military": 0,
+                "workerQueued": 0,
+                "free": 16,
+                "workerMax": 49,
+                "civil": 1
+              },
+              "jobs": {
+                "idle": 4,
+                "build": 0,
+                "farm": 15,
+                "fish": 0,
+                "wood": 7,
+                "stone": 5,
+                "food": 2,
+                "gold": 0,
+                "iron": 0
+              },
+              "mines": [
+                {
+                  "type": "gold",
+                  "amount": 280
+                },
+                {
+                  "type": "iron",
+                  "amount": 280.5592000000304
+                },
+                {
+                  "type": "iron",
+                  "amount": 287.62400000002765
+                },
+                {
+                  "type": "iron",
+                  "amount": 312.3792000000182
+                },
+                {
+                  "type": "gold",
+                  "amount": 237.75400000000707
+                },
+                {
+                  "type": "gold",
+                  "amount": 111.90400000000201
+                },
+                {
+                  "type": "gold",
+                  "amount": 105.09400000000176
+                }
+              ],
+              "civil": {
+                "purse": 12,
+                "clock": 9.999999999999357,
+                "visits": 0,
+                "revenue": 0,
+                "wages": 165,
+                "wellbeing": 0.25499999999999995,
+                "cursor": 0
+              },
+              "buildings": [
+                "castle",
+                "market",
+                "house",
+                "farm",
+                "farm",
+                "house",
+                "farm",
+                "house",
+                "farm",
+                "lumber",
+                "house",
+                "lumber",
+                "lumber",
+                "lumber",
+                "lumber",
+                "lumber",
+                "lumber",
+                "lumber",
+                "lumber",
+                "lumber",
+                "farm",
+                "house"
+              ]
+            },
+            {
+              "stage": 2,
+              "stock": {
+                "food": 1439.0207999999423,
+                "wood": 3047.8759999999893,
+                "stone": 2024.2968,
+                "gold": 0,
+                "iron": 0
+              },
+              "delivered": {
+                "food": 3801.2258,
+                "wood": 3387.8759999999893,
+                "stone": 2066.2968,
+                "gold": 0,
+                "iron": 0
+              },
+              "credit": {
+                "food": 3801.2258,
+                "wood": 3387.875999999989,
+                "stone": 2066.2968,
+                "gold": 0,
+                "iron": 0
+              },
+              "debit": {
+                "food": 2582.205000000252,
+                "wood": 660,
+                "stone": 192,
+                "gold": 0,
+                "iron": 0
+              },
+              "categories": {
+                "engine": {
+                  "credit": {
+                    "food": 3801.2258,
+                    "wood": 3387.875999999989,
+                    "stone": 2066.2968,
+                    "gold": 0,
+                    "iron": 0
+                  },
+                  "debit": {
+                    "food": 2582.205000000252,
+                    "wood": 660,
+                    "stone": 192,
+                    "gold": 0,
+                    "iron": 0
+                  }
+                }
+              },
+              "population": {
+                "workers": 17,
+                "military": 0,
+                "workerQueued": 0,
+                "free": 0,
+                "workerMax": 17,
+                "civil": 1
+              },
+              "jobs": {
+                "idle": 2,
+                "build": 2,
+                "farm": 3,
+                "fish": 3,
+                "wood": 4,
+                "stone": 3,
+                "food": 0,
+                "gold": 0,
+                "iron": 0
+              },
+              "mines": [],
+              "civil": {
+                "purse": 0,
+                "clock": 9.999999999999357,
+                "visits": 0,
+                "revenue": 0,
+                "wages": 0,
+                "wellbeing": 0.1979999999999999,
+                "cursor": 0
+              },
+              "buildings": [
+                "village",
+                "market",
+                "house",
+                "farm",
+                "fish",
+                "fish",
+                "fish",
+                "fish",
+                "fish",
+                "fish"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
