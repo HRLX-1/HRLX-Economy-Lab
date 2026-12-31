@@ -29,3 +29,9 @@ jobs:
           node lab/flow-summary.cjs /tmp/flow.json > /tmp/flow-summary.json
           cmp /tmp/flow-summary.json results/E02-flow-summary.json
           echo "E02 reproducible; economic outcome rejected, not a balance pass"
+      - name: Reproduce E03 workforce policy (6 worlds)
+        run: |
+          node lab/flow.cjs 100 17,21,34 E03 > /tmp/flow-e03.json
+          node lab/flow-summary.cjs /tmp/flow-e03.json > /tmp/e03-summary.json
+          cmp /tmp/e03-summary.json results/E03-workforce-summary.json
+          echo "E03 reproducible, no food shortage in this probe; progression not accepted"

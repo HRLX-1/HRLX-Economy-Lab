@@ -1,0 +1,21 @@
+✔ ledger: credit/debit/transfer, reject invalid, account exact (3.425672ms)
+✔ no artificial global cap (0.400355ms)
+✔ capture: contest freezes, leave before capture decays, owner persists after units leave (0.391392ms)
+✔ infinite mine: exactly proportional productive worker seconds, actual slots, no remote or preclaim yield (0.354934ms)
+✔ shipment: raw ore not spendable before delivery; conservation on settlement; no duplicate delivery (5.681187ms)
+✔ trade: actual goods/coins exchanged with no mint, no overdraft; equal rule for A/B (0.70455ms)
+✔ building upgrade independent of kingdom stage and cannot exceed unlocked stage (0.282246ms)
+✔ long canceling flows retain precision with low end balance (215.29871ms)
+✔ finite trade with announced offers and requests, no currency mint (4.350364ms)
+✔ flow simulation deterministic, equal economics, all resource accounting balances, checkpoints exist (185.62565ms)
+✔ profile names are experimental preferences not economic multipliers (40.066801ms)
+✔ forecast uses work slots and travel; hiring does not create capacity (1.37397ms)
+✔ policy rejects adding a worker without physical productive capacity; abundant resources are not capped (0.310053ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 622.988042
