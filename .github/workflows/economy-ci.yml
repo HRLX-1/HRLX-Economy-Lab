@@ -190,3 +190,17 @@ jobs:
           cmp /tmp/e23-summary.json results/E23-neutral-summary.json
           node -e "const a=require('./results/E22-industry-summary.json'),b=require('/tmp/e23-summary.json');if(a.canonicalDigest!==b.canonicalDigest)throw Error('neutral research altered economy');"
           echo "E23 neutral research layer exact; no center or automatic effect enabled"
+  workshop:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Reproduce E24 prepared-material workshop service
+        run: |
+          node lab/flow.cjs 100 17,21,34 E24 > /tmp/flow-e24.json
+          node lab/e24-summary.cjs /tmp/flow-e24.json > /tmp/e24-summary.json
+          cmp /tmp/e24-summary.json results/E24-yard-summary.json
+          echo "E24 reproducible; preparation service is physical; over-farming policy deadlock exposed"

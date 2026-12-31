@@ -74,3 +74,6 @@ Run `node lab/flow.cjs 100 17,21,34 E22`. Industrial qualification no longer req
 
 ### E23 — neutral research rate layer (no research center activated)
 Run `node lab/flow.cjs 100 17,21,34 E23`. Explicit per-realm rate channels separate base economy from future research effects; no-effect economic digest is exactly E22. Save includes effect identities. See `docs/E23-RESEARCH-AR.md`.
+
+### E24 — an actual prepared-material workshop service (candidate rejected)
+Run `node lab/flow.cjs 100 17,21,34 E24`. Same materials, actual labour and completed construction use. 343,265 material units fulfilled by the service; three local policies were trapped in excessive farming despite food stocks. See `docs/E24-YARD-AR.md` and the interim `docs/ECONOMY-HANDOFF-DRAFT-AR.md`.
