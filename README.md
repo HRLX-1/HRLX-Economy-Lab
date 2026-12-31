@@ -47,3 +47,6 @@ Run `node lab/flow.cjs 100 17,21,34 E13`. One experimental crop growth cycle use
 
 ### E14 — near-term food coverage and actual market need (candidate)
 Run `node lab/flow.cjs 100 17,21,34 E14`. A forecast-only subtrial E14a failed the witnessed shortage; the improved market policy buys/sells based on food coverage instead of a fixed per-worker inventory target. Shortages fell from nine realms to two, with no free food. See `docs/E14-FOOD-POLICY-AR.md`.
+
+### E15 — coherent established starting crops (candidate)
+Run `node lab/flow.cjs 100 17,21,34 E15`. Existing farms start with staggered planted crops, explicit seed debits, no harvested-food grant. The two remaining food shortages disappeared while all-caravan worlds were exactly unchanged. See `docs/E15-ESTABLISHED-AR.md`.

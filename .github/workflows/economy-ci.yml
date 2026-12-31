@@ -104,3 +104,9 @@ jobs:
           node lab/e13-summary.cjs /tmp/flow-e14.json > /tmp/e14-summary.json
           cmp /tmp/e14-summary.json results/E14-food-policy-summary.json
           echo "E14 reproducible; early food risk substantially reduced without free resources; balance still candidate"
+      - name: Reproduce E15 established crop initial state
+        run: |
+          node lab/flow.cjs 100 17,21,34 E15 > /tmp/flow-e15.json
+          node lab/e13-summary.cjs /tmp/flow-e15.json > /tmp/e15-summary.json
+          cmp /tmp/e15-summary.json results/E15-established-summary.json
+          echo "E15 reproducible; corrected established state without food grant; all-caravan scenario unchanged"

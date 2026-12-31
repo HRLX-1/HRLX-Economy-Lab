@@ -3,6 +3,11 @@
 class FarmCycle{
  constructor(ledger,owner,id,slots,p,distance){this.l=ledger;this.owner=owner;this.field=id+':crop';this.p=p;this.distance=distance;this.plots=[];this.haulWork=0;this.planted=0;this.harvested=0;this.delivered=0;this.seedUsed=0;this.setSlots(slots);}
  setSlots(n){if(!Number.isInteger(n)||n<0||n<this.plots.length)throw Error('invalid crop slots');while(this.plots.length<n)this.plots.push({phase:'prepare',left:this.p.prepareWorkerSeconds,age:0});}
+ preplantExisting(){if(this.planted||this.plots.some(x=>x.phase!=='prepare'))return 0;const p=this.p,n=this.plots.length;if(this.l.stock(this.owner,'food')<n*p.seedFood)return 0;
+  if(n)this.l.remove(this.owner,'food',n*p.seedFood,'initial established crop seed');
+  for(let i=0;i<n;i++){const age=p.growSeconds*(i+1)/(n+1);this.plots[i]={phase:'grow',age,left:p.tendWorkerSeconds*(1-age/p.growSeconds)};}
+  this.planted+=n;this.seedUsed+=n*p.seedFood;return n;
+ }
  step(workers,dt){
   if(!Number.isInteger(workers)||workers<0||!Number.isFinite(dt)||dt<0)throw Error('invalid farm work');
   const p=this.p,budget0=Math.min(workers,this.plots.length)*dt*p.workFraction;let budget=budget0,delivered=0;
