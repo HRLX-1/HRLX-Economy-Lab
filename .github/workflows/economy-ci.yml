@@ -336,3 +336,23 @@ jobs:
           node lab/e37-summary.cjs /tmp/flow-e37.json > /tmp/e37-summary.json
           cmp /tmp/e37-summary.json results/E37-labour-summary.json
           echo "E37 reproducible; employment sensitivity rejected after balance regression"
+  food-demand:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Reproduce E38a voluntary sowing sensitivity
+        run: |
+          node lab/flow.cjs 100 17,21,34 E38a > /tmp/flow-e38a.json
+          node lab/e38-summary.cjs /tmp/flow-e38a.json > /tmp/e38a-summary.json
+          cmp /tmp/e38a-summary.json results/E38a-pause-summary.json
+          echo "E38a reproducible; optional planting pause and existing crop preservation"
+      - name: Reproduce E38 food worker dispatch sensitivity
+        run: |
+          node lab/flow.cjs 100 17,21,34 E38 > /tmp/flow-e38.json
+          node lab/e38-summary.cjs /tmp/flow-e38.json > /tmp/e38-summary.json
+          cmp /tmp/e38-summary.json results/E38-food-summary.json
+          echo "E38 reproducible; broader food assignment rejected after measured deficits"

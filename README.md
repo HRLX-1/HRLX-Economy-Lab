@@ -91,3 +91,4 @@ Run `node lab/flow.cjs 100 17,21,34 E24`. Same materials, actual labour and comp
 - E35: align public market reserve with active material obligations and goods in transit. [Arabic report](docs/E35-MARKET-RESERVE-AR.md). Rejected due food deficit despite increased contracts.
 - E36: industrial capability evidence from actually completed workshop service, not current raw collection. [Arabic report](docs/E36-PROVEN-INDUSTRY-AR.md). Rejected after comparative balance test.
 - E37: optional employment and army provisioning sensitivity; less idle worker time but worse food and service outcomes, rejected. [Arabic report](docs/E37-LABOUR-DEMAND-AR.md).
+- E38a/E38: optional food reserve and planting-policy sensitivity; no inventory cap, existing crops preserved. [Arabic report](docs/E38-FOOD-DEMAND-AR.md).
