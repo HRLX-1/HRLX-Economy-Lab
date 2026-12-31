@@ -1,7 +1,7 @@
 'use strict';
 // Neutral-by-default rate layer. Research acquisition/center is not implemented or activated.
 // Groups and leaves can stack explicitly; no hidden currency/stock bonus, no arbitrary upper cap.
-const CHANNELS=new Set(['extraction','extraction.food','extraction.wood','extraction.stone','extraction.gold','extraction.iron','transport','transport.gather','transport.mine','transport.trade','transport.cart','transport.construction','transport.crop','transport.service','construction','construction.prepare','construction.assemble','training','training.worker','training.military','farm','farm.prepare','farm.tend','farm.harvest','farm.growth','farm.yield','production','production.service','production.workshop','maintenance','maintenance.repair']);
+const CHANNELS=new Set(['extraction','extraction.food','extraction.fishing','extraction.wood','extraction.stone','extraction.gold','extraction.iron','transport','transport.gather','transport.mine','transport.trade','transport.cart','transport.construction','transport.crop','transport.service','construction','construction.prepare','construction.assemble','training','training.worker','training.military','farm','farm.prepare','farm.tend','farm.harvest','farm.growth','farm.yield','production','production.service','production.workshop','maintenance','maintenance.repair']);
 class ResearchRates{
  constructor(effects=[]){this.setEffects(effects);}
  setEffects(effects){if(!Array.isArray(effects))throw Error('effects must be a list');const map=new Map(),seen=new Set();const rows=[];

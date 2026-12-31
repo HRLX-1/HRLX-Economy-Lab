@@ -81,3 +81,4 @@ Run `node lab/flow.cjs 100 17,21,34 E24`. Same materials, actual labour and comp
 - E25: demand-aware sowing policy in simulation; preserves existing crops and full economy, resolves the E24 allocation stall. [Arabic report](docs/E25-ALLOCATION-AR.md). Not accepted for game balance.
 - E26: actual completed industrial workshop service instead of raw supply alone. [Arabic report](docs/E26-INDUSTRIAL-SERVICE-AR.md). Improved route diversity; hypothesis not accepted as final.
 - E27: active-service-time sensitivity experiment; worsened trade and did not resolve missing demand. [Arabic report](docs/E27-ACTIVE-SERVICE-AR.md). E26 retained as working baseline.
+- E28: shoreline fishing pier as independent food workplace with actual worker transport, cost, upkeep and research-ready rate. [Arabic report](docs/E28-FISHING-AR.md).

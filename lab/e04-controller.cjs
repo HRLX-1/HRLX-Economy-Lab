@@ -34,7 +34,7 @@ function createE04(realms,{readinessRules=rules,industrialMetric=null}={}){
   const rate=k=>first&&last&&last.t>first.t?(last[k]-first[k])*3600/(last.t-first.t):0;
   const settled=!!r.buildings.camp;
   return {founded:Number(settled),safeFoodMargin:rate('food')-rate('demand'),
-   foodWorkSlots:(r.naturalSlots?.food??3)+slots(r,'farm'),foodDeliveredPerHour:rate('food'),materialDeliveredPerHour:rate('material'),
+   foodWorkSlots:(r.naturalSlots?.food??3)+slots(r,'farm')+(r.fishWorkSlots||0),foodDeliveredPerHour:rate('food'),materialDeliveredPerHour:rate('material'),
    ...(industrialMetric?{industrialServicePerHour:industrialMetric(r,rate('material'))}:{}),marketSlots:slots(r,'market'),tradeDeliveredPerHour:rate('trade'),depotSlots:slots(r,'depot'),
    housingSlots:slots(r,'house'),civilHousingSlots:capacities(r).civilHousingSlots,
    workersActive:sum(Object.values(r.workerJobs),n=>n),upgradedAssets:capacities(r).upgradedAssets,

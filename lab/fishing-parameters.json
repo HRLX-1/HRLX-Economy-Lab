@@ -1,0 +1,6 @@
+{
+ "version":"E28-coastal-food-production",
+ "dock":{"cost":{"wood":70},"work":24,"size":2,"baseRate":0.4,"unlock":1},
+ "survey":{"maxInitialKnownPatches":3,"distanceIncrement":12},
+ "notes":"B83 base cost70 wood, nominal 12 seconds, actual shoreline cell slots, extraction .4 per work second. 24 labour seconds and synthetic initial coastal survey are lab hypotheses. No fish resource ledger: all catch is food. Future surveys may add coastal sites; count is not a global cap. No mill multiplier for fish."
+}
