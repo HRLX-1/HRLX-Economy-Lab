@@ -1,0 +1,6 @@
+{
+ "version":"E10-physical-trade",
+ "carry":10,"walkSpeed":1.5,"handlingSeconds":12,
+ "minimumDistance":10,"exchangeDistance":25,
+ "notes":"Hypothetical scenario distances, not actual map. A contract holds both assets in escrow; a realm carrier slot must perform the work; delivery and payment only per completed load."
+}

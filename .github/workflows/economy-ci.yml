@@ -74,3 +74,9 @@ jobs:
           node lab/e09-summary.cjs /tmp/flow-e09.json > /tmp/e09-summary.json
           cmp /tmp/e09-summary.json results/E09-construction-summary.json
           echo "E09 reproducible; physical construction and conservation validated; progression improved but not accepted"
+      - name: Reproduce E10 physical trade contracts and escrow
+        run: |
+          node lab/flow.cjs 100 17,21,34 E10 > /tmp/flow-e10.json
+          node lab/e10-summary.cjs /tmp/flow-e10.json > /tmp/e10-summary.json
+          cmp /tmp/e10-summary.json results/E10-trade-summary.json
+          echo "E10 reproducible; physical trade and escrow validated; long-run demand and commerce eligibility rejected"
