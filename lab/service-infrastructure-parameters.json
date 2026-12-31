@@ -1,0 +1,10 @@
+{
+ "version":"E39-independent-service-capacity",
+ "notes":"Independent upgrades of staffed services, not B83 stage-scaled automatic capacity. Base costs/work remain their actual B83-derived lab values, upgrade costs and concurrent staff slots are provisional hypotheses. No food or money without real work and paid demand.",
+ "definitions":{
+  "bakery":{"maxLevel":5,"capacity":[2,3,4,5,6],"upgrades":[{"cost":{"wood":110,"stone":35},"work":90},{"cost":{"wood":170,"stone":55},"work":140},{"cost":{"wood":250,"stone":90,"iron":10},"work":220},{"cost":{"wood":390,"stone":150,"iron":20},"work":340}]},
+  "shop":{"maxLevel":5,"capacity":[2,3,4,5,6],"upgrades":[{"cost":{"wood":120,"stone":40},"work":90},{"cost":{"wood":180,"stone":65},"work":145},{"cost":{"wood":270,"stone":105,"iron":10},"work":225},{"cost":{"wood":410,"stone":160,"iron":20},"work":350}]},
+  "inn":{"maxLevel":5,"capacity":[2,3,4,5,6],"upgrades":[{"cost":{"wood":150,"stone":55},"work":100},{"cost":{"wood":230,"stone":85},"work":155},{"cost":{"wood":340,"stone":130,"iron":10},"work":245},{"cost":{"wood":520,"stone":190,"iron":20},"work":375}]},
+  "barracks":{"maxLevel":5,"capacity":[2,3,4,5,6],"upgrades":[{"cost":{"wood":200,"stone":50},"work":115},{"cost":{"wood":300,"stone":90,"iron":10},"work":180},{"cost":{"wood":450,"stone":150,"iron":20},"work":270},{"cost":{"wood":650,"stone":230,"iron":40},"work":420}]}
+ }
+}

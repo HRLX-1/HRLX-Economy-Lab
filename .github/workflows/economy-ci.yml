@@ -356,3 +356,17 @@ jobs:
           node lab/e38-summary.cjs /tmp/flow-e38.json > /tmp/e38-summary.json
           cmp /tmp/e38-summary.json results/E38-food-summary.json
           echo "E38 reproducible; broader food assignment rejected after measured deficits"
+  service-tiers:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Reproduce independent service tiers
+        run: |
+          node lab/flow.cjs 100 17,21,34 E39 > /tmp/flow-e39.json
+          node lab/e39-summary.cjs /tmp/flow-e39.json > /tmp/e39-summary.json
+          cmp /tmp/e39-summary.json results/E39-service-tiers-summary.json
+          echo "E39 reproducible; service upgrades remain experimental"

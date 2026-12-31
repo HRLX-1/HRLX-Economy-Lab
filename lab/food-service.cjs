@@ -9,7 +9,7 @@ class FoodService {
   this.transportWork+=carriers*dt;const lots=Math.floor(this.transportWork/cycle);if(!lots)return 0;
   this.transportWork-=lots*cycle;const amount=Math.min(lots*p.carry,this.l.stock(this.owner,'food'));this.l.transfer(this.owner,this.rawId,'food',amount,'bakery input delivered');this.delivered+=amount;return amount;
  }
- process(staff,dt){if(!Number.isInteger(staff)||staff<0||!Number.isFinite(dt)||dt<0)throw Error('invalid processing');const p=this.p,n=Math.min(this.raw(),Math.min(staff,p.staffSlots)*dt*p.foodPerWorkerSecond);if(!n)return 0;
+ process(staff,dt,slots=this.p.staffSlots){if(!Number.isInteger(staff)||staff<0||!Number.isInteger(slots)||slots<1||!Number.isFinite(dt)||dt<0)throw Error('invalid processing');const p=this.p,n=Math.min(this.raw(),Math.min(staff,slots)*dt*p.foodPerWorkerSecond);if(!n)return 0;
   const output=n*p.yield,loss=n-output;this.l.transfer(this.rawId,this.outId,'food',output,'prepared food');if(loss>0)this.l.remove(this.rawId,'food',loss,'food processing loss');this.prepared+=output;this.scrap+=loss;return output;
  }
  purchase(buyer,need){if(!Number.isFinite(need)||need<0||buyer===this.owner)throw Error('invalid demand');const p=this.p,n=Math.min(need,this.inventory(),Math.max(0,this.l.stock(buyer,'gold'))/p.priceGoldPerFood),gold=n*p.priceGoldPerFood;if(n>0){this.l.transfer(buyer,this.owner,'gold',gold,'prepared food sale');this.l.remove(this.outId,'food',n,'prepared food consumed');this.served+=n;this.sales+=gold;}return {consumed:n,gold};}

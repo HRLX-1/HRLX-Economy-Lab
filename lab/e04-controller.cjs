@@ -5,11 +5,11 @@ const definitions=require('./infrastructure-parameters.json');
 const rules=require('./readiness-parameters.json');
 const config=require('./e04-parameters.json');
 const sum=(xs,f)=>xs.reduce((n,x)=>n+f(x),0);
-function createE04(realms,{readinessRules=rules,industrialMetric=null}={}){
- const infra=new Infrastructure(definitions),history=new Map(),capacityCache=new Map();
+function createE04(realms,{readinessRules=rules,industrialMetric=null,additionalDefinitions=null}={}){
+ const defs=additionalDefinitions?{...definitions,...additionalDefinitions}:definitions,infra=new Infrastructure(defs),history=new Map(),capacityCache=new Map();
  for(const r of realms){
   history.set(r.id,[]);
-  for(const [type,n] of Object.entries(r.buildings))if(definitions[type])for(let i=0;i<n;i++)infra.add(type,r.id);
+  for(const [type,n] of Object.entries(r.buildings))if(defs[type])for(let i=0;i<n;i++)infra.add(type,r.id);
   if(r.stage)r.stages=[{stage:r.stage,t:0,initial:true}];
  }
  function assets(r,type){return infra.physical(r.id).filter(a=>!type||a.type===type);}
@@ -41,7 +41,7 @@ function createE04(realms,{readinessRules=rules,industrialMetric=null}={}){
    serviceVisitsPerHour:rate('service'),...(r.bakeryVisits!==undefined?{bakeryVisitsPerHour:rate('bakeryService')}:{}),militarySupplied:rate('food')>=rate('demand')?r.military:0};
  }
  function qualify(r,t){if(r.stage>=5||!r.buildings.camp||history.get(r.id).length<2)return null;return readiness(r.stage+1,metrics(r,t),readinessRules);}
- function completed(r,type){if(definitions[type]){infra.add(type,r.id);invalidate(r);}}
+ function completed(r,type){if(defs[type]){const id=infra.add(type,r.id);invalidate(r);return id;}}
  function saveState(){return {assets:[...infra.assets],nextId:infra.nextId,history:[...history]};}
  function restoreState(s){infra.assets=new Map(s.assets);infra.nextId=s.nextId;history.clear();for(const [k,v] of s.history)history.set(k,v);capacityCache.clear();}
  return {infra,assets,slots,sample,metrics,qualify,completed,upgradeWork,saveState,restoreState};
