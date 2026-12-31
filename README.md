@@ -20,3 +20,6 @@ Run `node lab/flow.cjs 100 17,21,34 E04` and inspect `docs/E04-CAPACITY-AR.md`. 
 
 ### E05 — population, training and wages (rejected)
 Run `node lab/flow.cjs 100 17,21,34 E05`. Worker/soldier recruitment converts existing residents and consumes instructor work. Wage transfers and repair consumption are measured. See `docs/E05-POPULATION-AR.md`: progression improved, but remained too rapid; unpaid wages exposed an exploitable missing obligation model.
+
+### E06 — actual payroll liabilities and decision ordering (rejected economy)
+Run `node lab/flow.cjs 100 17,21,34 E06a` for the late-settlement comparison, or `E06` for payroll-first scenario policy. No universal force limit or forced player spending policy. See `docs/E06-PAYROLL-AR.md` for measured reduction in debt and army size caused by real payments; progression remains too fast.

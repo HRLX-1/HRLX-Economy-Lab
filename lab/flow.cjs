@@ -5,6 +5,7 @@ const p=require('./flow-parameters.json'),mparams=require('./parameters.json');
 const {forecastFood,hiringOpportunity}=require('./workforce-policy.cjs');
 const {createE04,config:e04config}=require('./e04-controller.cjs');
 const {Population}=require('./population.cjs'),populationRules=require('./population-parameters.json');
+const {Obligations}=require('./obligations.cjs');
 const R=['food','wood','stone','gold','iron'];
 const TYPES=['agricultural','commercial','military','industrial','balanced'];
 const pref={agricultural:[1.5,1,.8,1.0,.7],commercial:[1,.9,.8,1.4,1.4],military:[1.1,1,1.1,.8,1.5],industrial:[.9,1.2,1.5,.9,1.3],balanced:[1,1,1,1,1]};
@@ -34,8 +35,8 @@ function run(seed,maxHours=100,{mixedStart=true,policyMode='E02'}={}){
  // Both treasury and household/market accounts in one journal.
  for(const [id,v] of Object.entries(start))if(id.startsWith('household:')||id==='exchange'){for(const [k,n] of Object.entries(v))if(n){e.ledger.account(id)[k]=n;e.ledger.open[k]=(e.ledger.open[k]||0)+n;}}
  const l=e.ledger,checkpoints=[],mstat={};
- const four=['E04','E05'].includes(policyMode)?createE04(realms):null;
- const five=policyMode==='E05';const pops=five?new Map(realms.map(r=>[r.id,new Population(r,populationRules)])):null;
+ const four=['E04','E05','E06','E06a'].includes(policyMode)?createE04(realms):null;
+ const six=['E06','E06a'].includes(policyMode),five=policyMode==='E05'||six;const wageBooks=six?new Map(realms.map(r=>[r.id,new Obligations(l,r.id)])):null;const pops=five?new Map(realms.map(r=>[r.id,new Population(r,populationRules)])):null;
  if(five)for(const r of realms)r.demographics={startPopulation:pops.get(r.id).total(),militaryWagesDue:0,militaryWagesPaid:0,militaryRepairDue:0,militaryRepairPaid:0};
  const farmSlots=r=>four?four.slots(r,'farm'):r.buildings.farm*buildingCapacity(mparams,'farm',r.levels.farm,Math.max(1,r.stage));
  for(const r of realms)for(const k of ['gold','iron']){const id=r.id+':'+k;const size=['small','medium','large'][(seed+Number(r.id.slice(1))+(k==='iron'?1:0))%3];e.addMine(id,k,size,r.dist[k]);mstat[id]={next:0};}
@@ -156,7 +157,7 @@ function run(seed,maxHours=100,{mixedStart=true,policyMode='E02'}={}){
     else{costSink(r,'food',p.civilMigration.foodPerArrival,'immigration');r.civilians++;}
    }
    const hh='household:'+r.id;
-   if(five){const d=r.demographics,u=pops.get(r.id).upkeep(dt);d.militaryWagesDue+=u.gold;const wages=Math.min(stock(r,'gold'),u.gold);if(wages>0)l.transfer(r.id,hh,'gold',wages,'military wages');d.militaryWagesPaid+=wages;d.militaryRepairDue+=u.wood;d.militaryRepairPaid+=costSink(r,'wood',u.wood,'military repair');}
+   if(five){const d=r.demographics,u=pops.get(r.id).upkeep(dt);d.militaryWagesDue+=u.gold;if(six){const w=wageBooks.get(r.id);w.accrue(hh,u.gold,time);w.settle();d.militaryWagesDue=w.due;d.militaryWagesPaid=w.paid;}else{const wages=Math.min(stock(r,'gold'),u.gold);if(wages>0)l.transfer(r.id,hh,'gold',wages,'military wages');d.militaryWagesPaid+=wages;}d.militaryRepairDue+=u.wood;d.militaryRepairPaid+=costSink(r,'wood',u.wood,'military repair');}
    const employers=r.buildings.farm+r.buildings.market+r.buildings.bakery;
    const jobs=Math.min(r.civilians,employers*2,Math.floor(stock(r,'gold')));
    if(jobs&&time%60===0){l.transfer(r.id,hh,'gold',jobs,'civil wages');r.employmentWages+=jobs;}
@@ -187,7 +188,7 @@ function run(seed,maxHours=100,{mixedStart=true,policyMode='E02'}={}){
  }
  const marks=new Set([1,5,24,100,maxHours].filter(h=>h<=maxHours).map(h=>h*3600));
  for(let t=dt;t<=maxHours*3600;t+=dt){
-   for(const r of realms){policy(r,t);work(r,t);}
+   for(const r of realms){if(policyMode==='E06')wageBooks.get(r.id).settle();policy(r,t);work(r,t);}
    if(t%60===0)market();
    if(four)for(const r of realms)four.sample(r,t,0,Object.values(r.trade.bought).reduce((n,x)=>n+x,0)+Object.values(r.trade.sold).reduce((n,x)=>n+x,0));
    if(marks.has(t)){
@@ -195,11 +196,11 @@ function run(seed,maxHours=100,{mixedStart=true,policyMode='E02'}={}){
     const world=clone({sources:l.in,sinks:l.out,initial:l.open});
     const summary=realms.map(r=>{const mines={};for(const k of ['gold','iron']){const id=r.id+':'+k,m=e.mines.get(id);const inflight=[...e.inFlight].filter(q=>q.realm===r.id&&q.r===k).reduce((v,q)=>v+q.amount,0);mines[k]={owner:m.owner,extracted:r.mined[k],atMine:l.stock('mine:'+id,k),inTransit:inflight,delivered:r.mined[k]-l.stock('mine:'+id,k)-inflight};}
       if(five){const pop=pops.get(r.id);Object.assign(r.demographics,{arrivals:pop.arrivals,departures:pop.departures,trainees:pop.queue.length,completed:{...pop.completed},training:clone(pop.queue)});if(pop.total()!==r.demographics.startPopulation+pop.arrivals-pop.departures)throw Error('population conservation failed');}
-      return {...clone(r),...(four?{assets:four.assets(r),metrics:four.metrics(r,t)}:{}),ruleset:five?populationRules.version:four?e04config.version:p.version,stock:{...l.account(r.id)},household:l.stock('household:'+r.id,'gold'),mines};});
+      return {...clone(r),...(six?{payroll:{due:wageBooks.get(r.id).due,paid:wageBooks.get(r.id).paid,owed:wageBooks.get(r.id).owed()}}:{}),...(four?{assets:four.assets(r),metrics:four.metrics(r,t)}:{}),ruleset:six?'E06-payroll-liabilities':five?populationRules.version:four?e04config.version:p.version,stock:{...l.account(r.id)},household:l.stock('household:'+r.id,'gold'),mines};});
     checkpoints.push({hours:t/3600,conserved:true,world,realms:summary});
    }
  }
  return {seed,mixedStart,...(improved?{policyMode}:{}),kind:'synthetic flow probe, not B83 or actual AI',checkpoints};
 }
-if(require.main===module){const h=Number(process.argv[2]||100),seeds=(process.argv[3]||'17,21,34').split(',').map(Number);const policyMode=process.argv[4]||'E02';console.log(JSON.stringify({version:policyMode==='E05'?populationRules.version:policyMode==='E04'?e04config.version:policyMode==='E03'?'E03-workforce-policy':p.version,runs:seeds.flatMap(seed=>[true,false].map(mixedStart=>run(seed,h,{mixedStart,policyMode})))},null,2));}
+if(require.main===module){const h=Number(process.argv[2]||100),seeds=(process.argv[3]||'17,21,34').split(',').map(Number);const policyMode=process.argv[4]||'E02';console.log(JSON.stringify({version:policyMode==='E06a'?'E06a-pre-policy-settlement-missing':policyMode==='E06'?'E06-payroll-liabilities':policyMode==='E05'?populationRules.version:policyMode==='E04'?e04config.version:policyMode==='E03'?'E03-workforce-policy':p.version,runs:seeds.flatMap(seed=>[true,false].map(mixedStart=>run(seed,h,{mixedStart,policyMode})))},null,2));}
 module.exports={run,transferLot};
