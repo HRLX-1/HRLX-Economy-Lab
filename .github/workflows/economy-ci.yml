@@ -210,3 +210,9 @@ jobs:
           node lab/e24-summary.cjs /tmp/flow-e25.json > /tmp/e25-summary.json
           cmp /tmp/e25-summary.json results/E25-allocation-summary.json
           echo "E25 reproducible; surplus-food allocation stall resolved; industrial dominance rejected"
+      - name: Reproduce E26 completed industrial service
+        run: |
+          node lab/flow.cjs 100 17,21,34 E26 > /tmp/flow-e26.json
+          node lab/e26-summary.cjs /tmp/flow-e26.json > /tmp/e26-summary.json
+          cmp /tmp/e26-summary.json results/E26-industry-summary.json
+          echo "E26 reproducible; genuine workshop service evidence; diversification improved; balance not accepted"

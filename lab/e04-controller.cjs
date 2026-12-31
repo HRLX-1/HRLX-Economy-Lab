@@ -5,7 +5,7 @@ const definitions=require('./infrastructure-parameters.json');
 const rules=require('./readiness-parameters.json');
 const config=require('./e04-parameters.json');
 const sum=(xs,f)=>xs.reduce((n,x)=>n+f(x),0);
-function createE04(realms,{readinessRules=rules}={}){
+function createE04(realms,{readinessRules=rules,industrialMetric=null}={}){
  const infra=new Infrastructure(definitions),history=new Map(),capacityCache=new Map();
  for(const r of realms){
   history.set(r.id,[]);
@@ -35,7 +35,7 @@ function createE04(realms,{readinessRules=rules}={}){
   const settled=!!r.buildings.camp;
   return {founded:Number(settled),safeFoodMargin:rate('food')-rate('demand'),
    foodWorkSlots:(r.naturalSlots?.food??3)+slots(r,'farm'),foodDeliveredPerHour:rate('food'),materialDeliveredPerHour:rate('material'),
-   marketSlots:slots(r,'market'),tradeDeliveredPerHour:rate('trade'),depotSlots:slots(r,'depot'),
+   ...(industrialMetric?{industrialServicePerHour:industrialMetric(r,rate('material'))}:{}),marketSlots:slots(r,'market'),tradeDeliveredPerHour:rate('trade'),depotSlots:slots(r,'depot'),
    housingSlots:slots(r,'house'),civilHousingSlots:capacities(r).civilHousingSlots,
    workersActive:sum(Object.values(r.workerJobs),n=>n),upgradedAssets:capacities(r).upgradedAssets,
    serviceVisitsPerHour:rate('service'),militarySupplied:rate('food')>=rate('demand')?r.military:0};
