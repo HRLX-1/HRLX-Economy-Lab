@@ -14,3 +14,6 @@ node lab/b83-baseline.cjs /local/path/index.html 3600 17,21,34 rush
 ```
 
 المستوى في B83 معرف داخلياً 0 (قافلة) ثم 1–4 (مقرات). لا يوجد مقر خامس مستقل بعد القلعة في هذه النسخة. لا يُعتمد أي تعديل لقواعد اللعبة قبل موافقة المالك.
+
+### E04 — independent infrastructure and operational progression (rejected)
+Run `node lab/flow.cjs 100 17,21,34 E04` and inspect `docs/E04-CAPACITY-AR.md`. Twenty local tests passed; 120 conserved realm checkpoints. Progression remained too fast (median level 5 at 109.5 minutes), and unchecked military recruitment exposed long-run imbalances. This is not a game update or a calibrated model.

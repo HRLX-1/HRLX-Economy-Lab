@@ -1,0 +1,5 @@
+'use strict';
+const fs=require('fs'),x=JSON.parse(fs.readFileSync(process.argv[2],'utf8'));
+const rnd=n=>Math.round(n*1000)/1000;
+const rs=x.runs.flatMap(r=>r.checkpoints.map(c=>({seed:r.seed,mixedStart:r.mixedStart,hr:c.hours,conserved:c.conserved,realms:c.realms.map(m=>({profile:m.profile,stage:m.stage,stageTimes:m.stages.map(s=>[s.stage,s.t,s.qualification?.routes.find(z=>z.eligible)?.id||null]),population:[m.workers,m.military,m.civilians],stock:Object.values(m.stock).map(rnd),production:Object.values(m.produced).map(rnd),consumption:Object.values(m.consumed).map(rnd),unmetFood:rnd(m.unmet.food),trade:m.trade.earned,serviceVisits:m.serviceVisits,upgraded:m.metrics.upgradedAssets,assets:m.assets.length,mines:[rnd(m.mines.gold.delivered),rnd(m.mines.iron.delivered)]}))})));
+console.log(JSON.stringify({version:x.version,units:{resources:['food','wood','stone','gold','iron'],population:['workers','military','civilians'],stageTimes:'seconds from start, initial starting level time zero'},checkpoints:rs}));

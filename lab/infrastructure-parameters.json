@@ -1,0 +1,6 @@
+{
+ "farm":{"maxLevel":5,"capacity":[3,4,5,7,9],"upgrades":[{"cost":{"wood":90,"stone":20},"work":80},{"cost":{"wood":150,"stone":45},"work":130},{"cost":{"wood":220,"stone":90,"iron":15},"work":200},{"cost":{"wood":380,"stone":160,"iron":30},"work":320}]},
+ "market":{"maxLevel":5,"capacity":[1,2,3,4,5],"upgrades":[{"cost":{"wood":150,"stone":30},"work":100},{"cost":{"wood":220,"stone":70},"work":160},{"cost":{"wood":380,"stone":120,"iron":15},"work":240},{"cost":{"wood":520,"stone":190,"iron":30},"work":400}]},
+ "house":{"maxLevel":5,"capacity":[5,7,9,12,16],"upgrades":[{"cost":{"wood":70,"stone":20},"work":70},{"cost":{"wood":120,"stone":40},"work":120},{"cost":{"wood":190,"stone":80},"work":180},{"cost":{"wood":310,"stone":160},"work":290}]},
+ "depot":{"maxLevel":5,"capacity":[1,2,3,5,7],"upgrades":[{"cost":{"wood":80,"stone":20},"work":75},{"cost":{"wood":140,"stone":50},"work":125},{"cost":{"wood":220,"stone":100,"iron":10},"work":200},{"cost":{"wood":350,"stone":180,"iron":20},"work":320}]}
+}

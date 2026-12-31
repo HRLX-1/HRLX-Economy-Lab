@@ -35,3 +35,9 @@ jobs:
           node lab/flow-summary.cjs /tmp/flow-e03.json > /tmp/e03-summary.json
           cmp /tmp/e03-summary.json results/E03-workforce-summary.json
           echo "E03 reproducible, no food shortage in this probe; progression not accepted"
+      - name: Reproduce E04 operational capacity (6 worlds, 120 realm checkpoints)
+        run: |
+          node lab/flow.cjs 100 17,21,34 E04 > /tmp/flow-e04.json
+          node lab/e04-summary.cjs /tmp/flow-e04.json > /tmp/e04-summary.json
+          cmp /tmp/e04-summary.json results/E04-capacity-summary.json
+          echo "E04 deterministic; all 30 reached final level within five hours; economic balance rejected"

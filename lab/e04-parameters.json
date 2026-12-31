@@ -1,0 +1,8 @@
+{
+ "version":"E04-operational-capacity",
+ "rateWindowSeconds":300,
+ "seatUpgrade":[null,{},{"wood":360,"stone":180,"food":150},{"wood":720,"stone":390,"food":240},{"wood":1200,"stone":700,"food":400},{"wood":1500,"stone":900,"food":500}],
+ "seatWork":[null,24,50,80,120,180],
+ "minimumOperationalFoodSeconds":90,
+ "notes":"Provisional headless candidate. Rates are measured rolling operations, not mandatory elapsed-time gates. No required gold/iron claim. Seat work is physical work. Government level does not automatically upgrade buildings."
+}
