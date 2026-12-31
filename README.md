@@ -44,3 +44,6 @@ Run `node lab/flow.cjs 100 17,21,34 E12`. Starting geography has distinct physic
 
 ### E13 — planted crops, tending, harvest and delivery (candidate)
 Run `node lab/flow.cjs 100 17,21,34 E13`. One experimental crop growth cycle uses the B83 day length; actual seed, labour and delivery are required. Trade persisted after hour 24 for the first time, but initial food shortages remain. See `docs/E13-CROP-AR.md`.
+
+### E14 — near-term food coverage and actual market need (candidate)
+Run `node lab/flow.cjs 100 17,21,34 E14`. A forecast-only subtrial E14a failed the witnessed shortage; the improved market policy buys/sells based on food coverage instead of a fixed per-worker inventory target. Shortages fell from nine realms to two, with no free food. See `docs/E14-FOOD-POLICY-AR.md`.

@@ -98,3 +98,9 @@ jobs:
           node lab/e13-summary.cjs /tmp/flow-e13.json > /tmp/e13-summary.json
           cmp /tmp/e13-summary.json results/E13-crop-summary.json
           echo "E13 reproducible; crop conservation and sustained trade validated; early food shortages rejected"
+      - name: Reproduce E14 near-term food planning and food market need
+        run: |
+          node lab/flow.cjs 100 17,21,34 E14 > /tmp/flow-e14.json
+          node lab/e13-summary.cjs /tmp/flow-e14.json > /tmp/e14-summary.json
+          cmp /tmp/e14-summary.json results/E14-food-policy-summary.json
+          echo "E14 reproducible; early food risk substantially reduced without free resources; balance still candidate"
