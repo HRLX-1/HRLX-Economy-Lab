@@ -41,3 +41,9 @@ jobs:
           node lab/e04-summary.cjs /tmp/flow-e04.json > /tmp/e04-summary.json
           cmp /tmp/e04-summary.json results/E04-capacity-summary.json
           echo "E04 deterministic; all 30 reached final level within five hours; economic balance rejected"
+      - name: Reproduce E05 population conservation and wage probe
+        run: |
+          node lab/flow.cjs 100 17,21,34 E05 > /tmp/flow-e05.json
+          node lab/e05-summary.cjs /tmp/flow-e05.json > /tmp/e05-summary.json
+          cmp /tmp/e05-summary.json results/E05-population-summary.json
+          echo "E05 reproducible; demographic conservation passed; wage backlog and progression rejected"

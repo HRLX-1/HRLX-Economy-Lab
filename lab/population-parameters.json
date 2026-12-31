@@ -1,0 +1,10 @@
+{
+ "version":"E05-population-hypotheses",
+ "training":{
+  "worker":{"cost":{"food":50,"wood":10},"work":180},
+  "military":{"cost":{"food":60,"wood":20,"gold":20},"work":360}
+ },
+ "militaryUpkeep":{"goldPerHour":1.5,"woodPerHour":0.8},
+ "traineeFoodPerSecond":0.035,
+ "notes":"Provisional abstract economic model, not approved balance. Training work measured in instructor-seconds, concurrent slots scale with actual facilities; trainees are converted residents. Gold maintenance is wage transfer, not destroyed. Wood maintenance represents consumed repairs. No arbitrary army or population cap."
+}
