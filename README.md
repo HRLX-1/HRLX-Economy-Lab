@@ -97,3 +97,5 @@ Run `node lab/flow.cjs 100 17,21,34 E24`. Same materials, actual labour and comp
 - E41: optional ruler decision based on its observed food stock trajectory, including queued training; [Arabic report](docs/E41-OBSERVED-PROVISION-AR.md) and [candidate comparison](results/E41-candidate-review.json). Lower provisioning deficit, not an enforced recruitment cap.
 - E42: actual worker pay from treasury for assigned work and paid cargo; household purchasing power, no minted currency. [Arabic report](docs/E42-WORKER-PAYROLL-AR.md); candidate pending held-out maps.
   [E42 held-out assessment](docs/E42-HOLDOUT-AR.md): verifies broader household demand but one military allocation failure still needs investigation.
+- E43 and E44: targeted holdout diagnostics, [farm priority](docs/E43-FOOD-PRIORITY-AR.md) and [marginal recovery](docs/E44-MARGINAL-RECOVERY-AR.md). Both rejected; no forced building or training limits, new demobilization ability needs owner decision.
+- [Consolidated Arabic candidate decision](docs/ECONOMY-CANDIDATE-DECISION-AR.md): E42 verified functional core, calibration and holdout, explicit design choice and remaining limits; no game integration.

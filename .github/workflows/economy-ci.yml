@@ -418,3 +418,23 @@ jobs:
           node lab/e42-summary.cjs /tmp/e42holdout.json > /tmp/e42holdout-summary.json
           cmp /tmp/e42holdout-summary.json results/E42-holdout-summary.json
           echo "E42 holdout reproducible; disclosed isolated food deficit"
+  recovery-diagnostics:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Reproduce seed 89 controls and diagnostics
+        run: |
+          node lab/flow.cjs 100 89 E41 > /tmp/e41-control.json
+          node lab/e41-summary.cjs /tmp/e41-control.json > /tmp/e41-control-summary.json
+          cmp /tmp/e41-control-summary.json results/E42-holdout-89-e41-summary.json
+          node lab/flow.cjs 100 89 E43 > /tmp/e43.json
+          node lab/e43-summary.cjs /tmp/e43.json > /tmp/e43-summary.json
+          cmp /tmp/e43-summary.json results/E43-seed89-summary.json
+          node lab/flow.cjs 100 89 E44 > /tmp/e44.json
+          node lab/e44-summary.cjs /tmp/e44.json > /tmp/e44-summary.json
+          cmp /tmp/e44-summary.json results/E44-seed89-summary.json
+          echo "E43 and E44 reproduced; both recovery sensitivities rejected"
