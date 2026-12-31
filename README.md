@@ -65,3 +65,6 @@ Use `node lab/e19-save-check.cjs save /tmp/e19-24h.json.gz`, then `resume /tmp/e
 
 ### E20 — physical depot relay, with an exposed policy deadlock (rejected)
 Run `node lab/flow.cjs 100 17,21,34 E20`. 714,990 units relayed with real carrier work; relay state survives save/reload. One realm's urgent farm upgrade was paused by an older policy, exposing a severe food deficit. See `docs/E20-DEPOT-AR.md`; this is not the approved candidate.
+
+### E21 — permit necessary farm capacity recovery (candidate)
+Run `node lab/flow.cjs 100 17,21,34 E21`. The scenario policy distinguishes an urgent farm upgrade from a discretionary asset upgrade, keeping actual materials and work. E20's food deficit fell 99.6%; remaining scarcity remains a test result. See `docs/E21-CRITICAL-FARM-AR.md`.

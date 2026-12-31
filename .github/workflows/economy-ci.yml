@@ -171,3 +171,9 @@ jobs:
           node lab/e20-summary.cjs /tmp/flow-e20.json > /tmp/e20-summary.json
           cmp /tmp/e20-summary.json results/E20-relay-summary.json
           echo "E20 reproducible; relay accounting passes, economy rejected due to farm-upgrade policy deadlock"
+      - name: Reproduce E21 critical farm recovery
+        run: |
+          node lab/flow.cjs 100 17,21,34 E21 > /tmp/flow-e21.json
+          node lab/e20-summary.cjs /tmp/flow-e21.json > /tmp/e21-summary.json
+          cmp /tmp/e21-summary.json results/E21-critical-farm-summary.json
+          echo "E21 reproducible; critical recovery policy reduces food shortage without grants"
